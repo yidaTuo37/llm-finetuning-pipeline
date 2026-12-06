@@ -1,0 +1,1287 @@
+
+===== 1. WSL / GPU / 内存 / 磁盘 =====
+Linux 6.18.58.1-microsoft-standard-WSL2
+name, compute_cap, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 2080 Ti, 7.5, 617.42, 22528 MiB, 790 MiB, 21441 MiB
+total        used        free      shared  buff/cache   available
+Mem:            23Gi       735Mi        22Gi       4.1Mi       659Mi        22Gi
+Swap:           16Gi          0B        16Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  283G  673G  30% /
+E:\             954G  722G  232G  76% /mnt/e
+C:\             476G  418G   58G  88% /mnt/c
+
+===== 2. 扫描范围与顶层项目 =====
+
+[目录] /home/yidatuo37/projects
+  LLaMA-Factory
+  environment_backups
+  llm-deploy-app
+  opencompass_eval
+  preference-alignment
+  preference_alignment
+  qwen
+  react-agent-sft
+  train_identity
+  training
+  vlm-lab
+  week3
+  week7_multimodal_vlm
+
+[目录] /mnt/e/ST_intership
+  DPO_retrained
+  week1
+  week2
+  week3
+  week4
+  week5
+  week6
+  week7
+  week8
+[不存在] /mnt/c/Users/3777/Desktop/ST_intership
+
+===== 3. SFT / DPO YAML 配置摘要 =====
+/home/yidatuo37/projects/LLaMA-Factory/examples/ascend/qwen3_5_full_sft_fsdp2.yaml
+  {"model_name_or_path": "Qwen/Qwen3.5-4B", "flash_attn": "fa2", "stage": "sft", "finetuning_type": "full", "dataset": "alpaca_en_demo", "template": "qwen3_5_nothink", "cutoff_len": "2048", "output_dir": "saves/Qwen3.5-4B/full/sft", "max_steps": "500", "per_device_train_batch_size": "8", "gradient_accumulation_steps": "1", "learning_rate": "1.0e-5", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/ascend/qwen3_5moe_lora_sft_fsdp2.yaml
+  {"model_name_or_path": "Qwen/Qwen3.5-35B-A3B", "flash_attn": "fa2", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "alpaca_en_demo", "template": "qwen3_5_nothink", "cutoff_len": "2048", "output_dir": "saves/Qwen3.5-35B/lora/sft", "max_steps": "2000", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "1", "learning_rate": "1.0e-5", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/ascend/qwen3_full_sft_fsdp2.yaml
+  {"model_name_or_path": "Qwen/Qwen3-8B", "flash_attn": "fa2", "stage": "sft", "finetuning_type": "full", "dataset": "alpaca_en_demo", "template": "qwen3", "cutoff_len": "2048", "output_dir": "saves/Qwen3-8B/full/sft", "max_steps": "500", "per_device_train_batch_size": "8", "gradient_accumulation_steps": "1", "learning_rate": "1.0e-5", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/ascend/qwen3moe_full_sft_fsdp.yaml
+  {"model_name_or_path": "Qwen/Qwen3-30B-A3B-Instruct-2507", "flash_attn": "fa2", "stage": "sft", "finetuning_type": "full", "dataset": "alpaca_zh", "template": "qwen3", "cutoff_len": "1024", "output_dir": "saves/Qwen3-30B-A3B-Instruct-2507/full/sft", "max_steps": "500", "per_device_train_batch_size": "4", "gradient_accumulation_steps": "1", "learning_rate": "1.0e-4", "bf16": "true", "seed": "1234"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/ascend/qwen3vlmoe_full_sft_fsdp2.yaml
+  {"model_name_or_path": "Qwen/Qwen3-VL-30B-A3B-Instruct", "flash_attn": "fa2", "stage": "sft", "finetuning_type": "full", "dataset": "llava_1k_en, llava_1k_zh", "template": "qwen3_vl", "cutoff_len": "1024", "output_dir": "saves/Qwen3-VL-30B-A3B-Instruct/full/sft", "max_steps": "500", "per_device_train_batch_size": "2", "gradient_accumulation_steps": "1", "learning_rate": "1.0e-4", "bf16": "true", "seed": "1234"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/ascend/qwen3vlmoe_lora_sft_fsdp.yaml
+  {"model_name_or_path": "Qwen/Qwen3-VL-30B-A3B-Instruct", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "flash_attn": "disabled", "dataset": "alpaca_zh_demo, alpaca_en_demo", "template": "qwen3_vl", "cutoff_len": "1024", "output_dir": "saves/qwen3vlmoe/lora/sft", "per_device_train_batch_size": "8", "gradient_accumulation_steps": "1", "learning_rate": "1.0e-4", "bf16": "true", "seed": "1234"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/adam_mini/qwen2_full_sft.yaml
+  {"model_name_or_path": "Qwen/Qwen2-1.5B-Instruct", "stage": "sft", "finetuning_type": "full", "dataset": "identity,alpaca_en_demo", "template": "qwen", "cutoff_len": "2048", "output_dir": "saves/qwen2-1_5b/full/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-5", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/apollo/llama3_full_sft.yaml
+  {"model_name_or_path": "meta-llama/Meta-Llama-3-8B-Instruct", "stage": "sft", "finetuning_type": "full", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/full/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "1 ", "learning_rate": "1.0e-5", "num_train_epochs": "3.0"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/asft/llama2_full_asft.yaml
+  {"model_name_or_path": "models/Llama-2-7b", "stage": "sft", "finetuning_type": "full", "dataset": "med", "template": "llama2", "cutoff_len": "2048", "output_dir": "saves/llama2-7b/full/asft2", "per_device_train_batch_size": "4", "gradient_accumulation_steps": "8", "learning_rate": "2.0e-5", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/asft/qwen2_full_asft.yaml
+  {"model_name_or_path": "models/Qwen2.5-7B", "stage": "sft", "finetuning_type": "full", "dataset": "math", "template": "qwen", "cutoff_len": "2048", "output_dir": "saves/qwen2-7b/full/asft", "per_device_train_batch_size": "4", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-5", "num_train_epochs": "1.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/badam/llama3_full_sft.yaml
+  {"model_name_or_path": "meta-llama/Meta-Llama-3-8B-Instruct", "stage": "sft", "finetuning_type": "full", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/full/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-5", "num_train_epochs": "3.0"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/dft/qwen2_full_sft.yaml
+  {"model_name_or_path": "Qwen/Qwen2-1.5B-Instruct", "stage": "sft", "finetuning_type": "full", "dataset": "identity,alpaca_en_demo", "template": "qwen", "cutoff_len": "2048", "output_dir": "saves/qwen2-1_5b/full/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-5", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/eaft/qwen25_05b_eaft_full.yaml
+  {"model_name_or_path": "Qwen/Qwen2.5-0.5B-Instruct", "stage": "sft", "finetuning_type": "full", "dataset": "identity,alpaca_en_demo", "template": "qwen", "cutoff_len": "2048", "output_dir": "qwen2.5-0_5b/full/sft_eaft", "per_device_train_batch_size": "2", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-5", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/fp8/llama3_fp8_deepspeed_sft.yaml
+  {"model_name_or_path": "meta-llama/Meta-Llama-3-8B-Instruct", "stage": "sft", "finetuning_type": "full", "dataset": "identity", "template": "llama3", "cutoff_len": "1024", "output_dir": "saves/llama3-8b/fp8-deepspeed/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-5", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/fp8/llama3_fp8_fsdp_sft.yaml
+  {"model_name_or_path": "meta-llama/Meta-Llama-3-8B-Instruct", "stage": "sft", "finetuning_type": "full", "dataset": "identity", "template": "llama3", "cutoff_len": "1024", "output_dir": "saves/llama3-8b/fp8-fsdp/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-5", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/fsdp_qlora/llama3_lora_sft.yaml
+  {"model_name_or_path": "meta-llama/Meta-Llama-3-8B-Instruct", "quantization_bit": "4", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/lora/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/galore/llama3_full_sft.yaml
+  {"model_name_or_path": "meta-llama/Meta-Llama-3-8B-Instruct", "stage": "sft", "finetuning_type": "full", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/full/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "1 ", "learning_rate": "1.0e-5", "num_train_epochs": "3.0"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/llama_pro/llama3_freeze_sft.yaml
+  {"model_name_or_path": "models/llama3-8b-pro", "stage": "sft", "finetuning_type": "freeze", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b-pro/freeze/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/loraplus/llama3_lora_sft.yaml
+  {"model_name_or_path": "meta-llama/Meta-Llama-3-8B-Instruct", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/lora/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/mod/llama3_full_sft.yaml
+  {"model_name_or_path": "meta-llama/Meta-Llama-3-8B-Instruct", "stage": "sft", "finetuning_type": "full", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b-mod/full/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "optim": "paged_adamw_8bit", "learning_rate": "1.0e-5", "num_train_epochs": "3.0"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/muon/qwen2_full_sft.yaml
+  {"model_name_or_path": "Qwen/Qwen2-1.5B-Instruct", "stage": "sft", "finetuning_type": "full", "dataset": "identity,alpaca_en_demo", "template": "qwen", "cutoff_len": "2048", "output_dir": "saves/qwen2-1_5b/full/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-5", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/nlg_eval/llama3_lora_predict.yaml
+  {"model_name_or_path": "meta-llama/Meta-Llama-3-8B-Instruct", "adapter_name_or_path": "saves/llama3-8b/lora/sft", "stage": "sft", "finetuning_type": "lora", "eval_dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/lora/predict"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/oft/llama3_oft_sft.yaml
+  {"model_name_or_path": "meta-llama/Meta-Llama-3-8B-Instruct", "stage": "sft", "finetuning_type": "oft", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/oft/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/oft/qwen2_5vl_oft_sft.yaml
+  {"model_name_or_path": "Qwen/Qwen2.5-VL-7B-Instruct", "stage": "sft", "finetuning_type": "oft", "dataset": "mllm_demo,identity,alpaca_en_demo ", "template": "qwen2_vl", "cutoff_len": "2048", "output_dir": "saves/qwen2_5vl-7b/oft/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/pissa/llama3_lora_sft.yaml
+  {"model_name_or_path": "meta-llama/Meta-Llama-3-8B-Instruct", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/lora/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/qoft/llama3_oft_sft_awq.yaml
+  {"model_name_or_path": "TechxGenus/Meta-Llama-3-8B-Instruct-AWQ", "stage": "sft", "finetuning_type": "oft", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/oft/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/qoft/llama3_oft_sft_bnb_npu.yaml
+  {"model_name_or_path": "meta-llama/Meta-Llama-3-8B-Instruct", "quantization_bit": "4", "stage": "sft", "finetuning_type": "oft", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/oft/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/extras/qoft/llama3_oft_sft_gptq.yaml
+  {"model_name_or_path": "TechxGenus/Meta-Llama-3-8B-Instruct-GPTQ", "stage": "sft", "finetuning_type": "oft", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/oft/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/ktransformers/train_lora/deepseek_v2_lora_sft_kt.yaml
+  {"model_name_or_path": "deepseek-ai/DeepSeek-V2-Lite", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity, alpaca_en_demo", "template": "deepseek", "cutoff_len": "2048", "output_dir": "saves/KT_FT_deepseekV2", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/ktransformers/train_lora/deepseek_v3_int8_lora_sft_kt.yaml
+  {"model_name_or_path": "/path/to/DeepSeek-V3.1-source", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_alpha": "16", "lora_target": "all", "dataset": "identity, alpaca_en_demo", "template": "deepseek3", "cutoff_len": "2048", "output_dir": "saves/KT_FT_deepseekV3_int8", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "1", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/ktransformers/train_lora/deepseek_v3_lora_sft_kt.yaml
+  {"model_name_or_path": "deepseek-ai/DeepSeek-V3-0324-BF16", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity, alpaca_en_demo", "template": "deepseek3", "cutoff_len": "2048", "output_dir": "saves/KT_FT_deepseekV3", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/ktransformers/train_lora/qwen3_5moe_lora_sft_kt.yaml
+  {"model_name_or_path": "Qwen/Qwen3.5-397B-A17B", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity, alpaca_en_demo", "template": "qwen3_5", "cutoff_len": "2048", "output_dir": "saves/KT_FT_qwen35Moe", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/ktransformers/train_lora/qwen3moe_lora_sft_kt.yaml
+  {"model_name_or_path": "Qwen/Qwen3-235B-A22B-Instruct-2507", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity, alpaca_en_demo", "template": "qwen3", "cutoff_len": "2048", "output_dir": "saves/KT_FT_qwen3Moe", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/ktransformers/train_lora/qwen3vlmoe_lora_sft_kt.yaml
+  {"model_name_or_path": "Qwen/Qwen3-VL-30B-A3B-Instruct", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_alpha": "16", "lora_target": "all", "dataset": "mllm_demo", "template": "qwen3_vl", "cutoff_len": "512", "output_dir": "saves/KT_FT_qwen3vl_30b_a3b", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "1", "learning_rate": "1.0e-4", "num_train_epochs": "1.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/megatron/qwen2_vl_full.yaml
+  {"model_name_or_path": "Qwen/Qwen2-VL-7B-Instruct", "stage": "sft", "finetuning_type": "full", "dataset": "llava_1k_en", "cutoff_len": "4096", "template": "qwen2_vl", "output_dir": "saves/mca/qwen2_vl_full", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "2", "num_train_epochs": "2", "learning_rate": "2e-5", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/megatron/qwen3_moe_full.yaml
+  {"model_name_or_path": "Qwen/Qwen3-30B-A3B-Instruct-2507", "stage": "sft", "finetuning_type": "full", "dataset": "alpaca_en_demo", "cutoff_len": "4096", "template": "qwen3_nothink", "output_dir": "saves/mca/qwen3_moe_full", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "num_train_epochs": "2", "learning_rate": "3e-6", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/megatron_bridge/llama3_sft.yaml
+  {"model_name_or_path": "meta-llama/Llama-3.2-1B-Instruct", "stage": "sft", "finetuning_type": "lora ", "dataset": "alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/mbridge/llama3_sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "1", "num_train_epochs": "3", "max_steps": "1000 ", "learning_rate": "5.0e-6", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_full/mossvl_full_sft.yaml
+  {"model_name_or_path": "OpenMOSS-Team/MOSS-VL-Instruct-0708", "stage": "sft", "finetuning_type": "full", "dataset": "mllm_demo,identity,alpaca_en_demo ", "template": "moss_vl", "cutoff_len": "4096", "output_dir": "saves/moss-vl-11b/full/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "1", "learning_rate": "1.0e-5", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_full/qwen3_full_sft.yaml
+  {"model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507", "stage": "sft", "finetuning_type": "full", "dataset": "identity,alpaca_en_demo", "template": "qwen3_nothink", "cutoff_len": "2048", "output_dir": "saves/qwen3-4b/full/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "2", "learning_rate": "1.0e-5", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_full/qwen3vl_full_sft.yaml
+  {"model_name_or_path": "Qwen/Qwen3-VL-4B-Instruct", "stage": "sft", "finetuning_type": "full", "dataset": "mllm_demo,identity,alpaca_en_demo", "template": "qwen3_vl_nothink", "cutoff_len": "2048", "output_dir": "saves/qwen3-vl-4b/full/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "2", "learning_rate": "1.0e-5", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_lora/mossvl_lora_sft.yaml
+  {"model_name_or_path": "OpenMOSS-Team/MOSS-VL-Instruct-0708", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "mllm_demo,identity,alpaca_en_demo ", "template": "moss_vl", "cutoff_len": "4096", "output_dir": "saves/moss-vl-11b/lora/sft", "per_device_train_batch_size": "2", "gradient_accumulation_steps": "1", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_lora/qwen3_lora_dpo.yaml
+  {"model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507", "stage": "dpo", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "pref_beta": "0.1", "pref_loss": "sigmoid ", "dataset": "dpo_en_demo", "template": "qwen3_nothink", "cutoff_len": "2048", "output_dir": "saves/qwen3-4b/lora/dpo", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-6", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_lora/qwen3_lora_kto.yaml
+  {"model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507", "stage": "kto", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "pref_beta": "0.1", "dataset": "kto_en_demo", "template": "qwen3_nothink", "cutoff_len": "2048", "output_dir": "saves/qwen3-4b/lora/kto", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-6", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_lora/qwen3_lora_pretrain.yaml
+  {"model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507", "stage": "pt", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "c4_demo", "cutoff_len": "2048", "output_dir": "saves/qwen3-4b/lora/pretrain", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_lora/qwen3_lora_reward.yaml
+  {"model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507", "stage": "rm", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "dpo_en_demo", "template": "qwen3_nothink", "cutoff_len": "2048", "output_dir": "saves/qwen3-4b/lora/reward", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_lora/qwen3_lora_sft.yaml
+  {"model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity,alpaca_en_demo", "template": "qwen3_nothink", "cutoff_len": "2048", "output_dir": "saves/qwen3-4b/lora/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_lora/qwen3_lora_sft_ds3.yaml
+  {"model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity,alpaca_en_demo", "template": "qwen3_nothink", "cutoff_len": "2048", "output_dir": "saves/qwen3-4b/lora/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "2", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_lora/qwen3_lora_sft_ray.yaml
+  {"model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507 ", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity,alpaca_en_demo", "dataset_dir": "REMOTE:llamafactory/demo_data ", "template": "qwen3_nothink", "cutoff_len": "2048", "output_dir": "tmp_dir", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_lora/qwen3_preprocess.yaml
+  {"model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity,alpaca_en_demo", "template": "qwen3_nothink", "cutoff_len": "2048", "output_dir": "saves/qwen3-4b/lora/sft"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_lora/qwen3vl_lora_dpo.yaml
+  {"model_name_or_path": "Qwen/Qwen3-VL-4B-Instruct", "stage": "dpo", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "pref_beta": "0.1", "pref_loss": "sigmoid ", "dataset": "rlhf_v", "template": "qwen3_vl_nothink", "cutoff_len": "2048", "output_dir": "saves/qwen3-vl-4b/lora/dpo", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-6", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_lora/qwen3vl_lora_sft.yaml
+  {"model_name_or_path": "Qwen/Qwen3-VL-4B-Instruct", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "mllm_demo,identity,alpaca_en_demo ", "template": "qwen3_vl_nothink", "cutoff_len": "2048", "output_dir": "saves/qwen3-vl-4b/lora/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_qlora/llama3_lora_sft_aqlm.yaml
+  {"model_name_or_path": "ISTA-DASLab/Meta-Llama-3-8B-Instruct-AQLM-2Bit-1x16", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/lora/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_qlora/llama3_lora_sft_awq.yaml
+  {"model_name_or_path": "TechxGenus/Meta-Llama-3-8B-Instruct-AWQ", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/lora/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_qlora/llama3_lora_sft_gptq.yaml
+  {"model_name_or_path": "TechxGenus/Meta-Llama-3-8B-Instruct-GPTQ", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity,alpaca_en_demo", "template": "llama3", "cutoff_len": "2048", "output_dir": "saves/llama3-8b/lora/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_qlora/qwen3_lora_sft_bnb_npu.yaml
+  {"model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507", "quantization_bit": "4", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity,alpaca_en_demo", "template": "qwen3_nothink", "cutoff_len": "2048", "output_dir": "saves/qwen3-4b/lora/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/train_qlora/qwen3_lora_sft_otfq.yaml
+  {"model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507", "quantization_bit": "4 ", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_target": "all", "dataset": "identity,alpaca_en_demo", "template": "qwen3_nothink", "cutoff_len": "2048", "output_dir": "saves/qwen3-4b/lora/sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4", "num_train_epochs": "3.0", "bf16": "true"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_batching_strategy/train_full_fsdp2_batching_normal.yaml
+  {"output_dir": "outputs/test_fsdp2", "cutoff_len": "2048", "learning_rate": "1.0e-4", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_batching_strategy/train_full_fsdp2_dynamic_batching.yaml
+  {"output_dir": "outputs/test_fsdp2", "cutoff_len": "2048", "learning_rate": "1.0e-4", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_batching_strategy/train_full_fsdp2_dynamic_padding_free.yaml
+  {"output_dir": "outputs/test_fsdp2", "flash_attn": "flash_attention_2", "cutoff_len": "2048", "learning_rate": "1.0e-4", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_batching_strategy/train_full_fsdp2_padding_free.yaml
+  {"output_dir": "outputs/test_fsdp2", "flash_attn": "flash_attention_2", "cutoff_len": "2048", "learning_rate": "1.0e-4", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_freeze/train_freeze_sft.yaml
+  {"output_dir": "./outputs/test_freeze", "cutoff_len": "2048", "learning_rate": "2.0e-5", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_full/train_full_chunk_loss.yaml
+  {"output_dir": "outputs/test_chunk_loss", "cutoff_len": "2048", "learning_rate": "1.0e-4", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_full/train_full_deepspeed.yaml
+  {"output_dir": "outputs/Qwen3-0.6B-deepspeed", "cutoff_len": "2048", "learning_rate": "1.0e-4", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_full/train_full_fsdp2.yaml
+  {"output_dir": "outputs/test_fsdp2", "cutoff_len": "2048", "learning_rate": "1.0e-4", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_full/train_full_liger_kernel.yaml
+  {"output_dir": "outputs/test_fsdp2", "cutoff_len": "2048", "learning_rate": "1.0e-4", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_full/train_full_multimodal_ulysses_cp.yaml
+  {"flash_attn": "flash_attention_2", "output_dir": "outputs/test_multimodal_ulysses_cp", "cutoff_len": "2048", "learning_rate": "1.0e-4", "bf16": "false", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_full/train_full_muon.yaml
+  {"output_dir": "outputs/test_muon", "cutoff_len": "2048", "learning_rate": "1.0e-5", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_full/train_full_qwen3_moe_fsdpturbo_ep_fsdp.yaml
+  {"output_dir": "outputs/Qwen3.5-35B-A3B/full/sft", "cutoff_len": "256", "learning_rate": "1.0e-4", "bf16": "true", "max_steps": "5"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_full/train_full_ulysses_cp.yaml
+  {"flash_attn": "flash_attention_2", "output_dir": "outputs/test_ulysses_cp", "cutoff_len": "2048", "learning_rate": "1.0e-4", "bf16": "false", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_full/train_multimodal.yaml
+  {"output_dir": "outputs/test_multimodal", "cutoff_len": "2048", "learning_rate": "1.0e-4", "max_steps": "5"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_lora/train_lora_dpo.yaml
+  {"lora_alpha": "32", "lora_dropout": "0.05", "output_dir": "./outputs/test_lora", "cutoff_len": "2048", "learning_rate": "1.0e-5", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_lora/train_lora_sft.yaml
+  {"lora_alpha": "32", "lora_dropout": "0.05", "output_dir": "./outputs/test_lora", "cutoff_len": "2048", "learning_rate": "1.0e-4", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_lora/train_lora_sft_rank0.yaml
+  {"lora_alpha": "32", "lora_dropout": "0.05", "output_dir": "./outputs/test_lora", "cutoff_len": "2048", "learning_rate": "1.0e-4", "bf16": "true", "max_steps": "10"}
+/home/yidatuo37/projects/LLaMA-Factory/examples/v1/train_qlora/quantization.yaml
+  {"lora_alpha": "32", "lora_dropout": "0.05", "quantization_bit": "4", "output_dir": "outputs/test_quantization", "cutoff_len": "2048", "learning_rate": "1.0e-4", "max_steps": "10"}
+/home/yidatuo37/projects/llm-deploy-app/configs/merge_dpo_lora.yaml
+  {"template": "qwen", "finetuning_type": "lora"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/configs/merge_dpo.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "adapter_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/adapter", "template": "qwen", "finetuning_type": "lora"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/configs/merge_sft.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "adapter_name_or_path": "/home/yidatuo37/projects/week3/outputs/full/LR05", "template": "qwen", "finetuning_type": "lora"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/configs/train_dpo_bf16_lora.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "stage": "dpo", "finetuning_type": "lora", "lora_rank": "16", "lora_alpha": "32", "lora_dropout": "0.05", "lora_target": "all", "pref_beta": "0.1", "pref_loss": "sigmoid", "dataset_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/data", "dataset": "dpo_mix_train", "eval_dataset": "dpo_mix_val", "template": "qwen", "cutoff_len": "2048", "output_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/checkpoints", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "32", "learning_rate": "5.0e-06", "num_train_epochs": "1.5", "bf16": "true", "fp16": "false", "seed": "42"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/configs/train_dpo_qlora_fp16.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "stage": "dpo", "finetuning_type": "lora", "lora_rank": "16", "lora_alpha": "32", "lora_dropout": "0.05", "lora_target": "all", "pref_beta": "0.1", "pref_loss": "sigmoid", "dataset_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/data", "dataset": "dpo_mix_train", "eval_dataset": "dpo_mix_val", "template": "qwen", "cutoff_len": "2048", "output_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/checkpoints", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "32", "learning_rate": "5.0e-06", "num_train_epochs": "1.5", "bf16": "false", "fp16": "true", "seed": "42", "quantization_bit": "4", "optim": "paged_adamw_8bit", "flash_attn": "sdpa"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/configs/train_dpo_qlora_nf4.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "stage": "dpo", "finetuning_type": "lora", "lora_rank": "16", "lora_alpha": "32", "lora_dropout": "0.05", "lora_target": "all", "pref_beta": "0.1", "pref_loss": "sigmoid", "dataset_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/data", "dataset": "dpo_mix_train", "eval_dataset": "dpo_mix_val", "template": "qwen", "cutoff_len": "2048", "output_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/checkpoints", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "32", "learning_rate": "5.0e-06", "num_train_epochs": "1.5", "bf16": "true", "fp16": "false", "seed": "42", "quantization_bit": "4", "optim": "paged_adamw_8bit"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/configs/merge_dpo.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "adapter_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/adapter", "template": "qwen", "finetuning_type": "lora"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/configs/merge_sft.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "adapter_name_or_path": "/home/yidatuo37/projects/week3/outputs/full/LR05", "template": "qwen", "finetuning_type": "lora"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/configs/train_dpo_bf16_lora.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "stage": "dpo", "finetuning_type": "lora", "lora_rank": "16", "lora_alpha": "32", "lora_dropout": "0.05", "lora_target": "all", "pref_beta": "0.1", "pref_loss": "sigmoid", "dataset_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/data", "dataset": "dpo_mix_train", "eval_dataset": "dpo_mix_val", "template": "qwen", "cutoff_len": "2048", "output_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/checkpoints", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "32", "learning_rate": "5.0e-06", "num_train_epochs": "1.5", "bf16": "true", "fp16": "false", "seed": "42"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/configs/train_dpo_qlora_fp16.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "stage": "dpo", "finetuning_type": "lora", "lora_rank": "16", "lora_alpha": "32", "lora_dropout": "0.05", "lora_target": "all", "pref_beta": "0.1", "pref_loss": "sigmoid", "dataset_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/data", "dataset": "dpo_mix_train", "eval_dataset": "dpo_mix_val", "template": "qwen", "cutoff_len": "2048", "output_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/checkpoints", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "32", "learning_rate": "5.0e-06", "num_train_epochs": "1.5", "bf16": "false", "fp16": "true", "seed": "42", "quantization_bit": "4", "optim": "paged_adamw_8bit", "flash_attn": "sdpa"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/configs/train_dpo_qlora_nf4.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "stage": "dpo", "finetuning_type": "lora", "lora_rank": "16", "lora_alpha": "32", "lora_dropout": "0.05", "lora_target": "all", "pref_beta": "0.1", "pref_loss": "sigmoid", "dataset_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/data", "dataset": "dpo_mix_train", "eval_dataset": "dpo_mix_val", "template": "qwen", "cutoff_len": "2048", "output_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/checkpoints", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "32", "learning_rate": "5.0e-06", "num_train_epochs": "1.5", "bf16": "true", "fp16": "false", "seed": "42", "quantization_bit": "4", "optim": "paged_adamw_8bit"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/training_config.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "stage": "dpo", "finetuning_type": "lora", "lora_rank": "16", "lora_alpha": "32", "lora_dropout": "0.05", "lora_target": "all", "pref_beta": "0.1", "pref_loss": "sigmoid", "dataset_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/data", "dataset": "dpo_mix_train", "eval_dataset": "dpo_mix_val", "template": "qwen", "cutoff_len": "2048", "output_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/checkpoints", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "32", "learning_rate": "5.0e-06", "num_train_epochs": "1.5", "bf16": "false", "fp16": "true", "seed": "42", "quantization_bit": "4", "optim": "paged_adamw_8bit", "flash_attn": "sdpa"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/configs/merge_dpo.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "adapter_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/adapter", "template": "qwen", "finetuning_type": "lora"}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/training_config.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "stage": "dpo", "finetuning_type": "lora", "lora_rank": "16", "lora_alpha": "32", "lora_dropout": "0.05", "lora_target": "all", "pref_beta": "0.1", "pref_loss": "sigmoid", "dataset_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/data", "dataset": "dpo_mix_train", "eval_dataset": "dpo_mix_val", "template": "qwen", "cutoff_len": "2048", "output_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/checkpoints", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "32", "learning_rate": "5.0e-06", "num_train_epochs": "1.5", "bf16": "false", "fp16": "true", "seed": "42", "quantization_bit": "4", "optim": "paged_adamw_8bit", "flash_attn": "sdpa"}
+/home/yidatuo37/projects/preference_alignment/configs/dpo_lora.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "adapter_name_or_path": "/home/yidatuo37/projects/week3/outputs/full/LR05", "quantization_bit": "4", "stage": "dpo", "finetuning_type": "lora", "pref_loss": "sigmoid", "pref_beta": "0.1", "ref_model": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "ref_model_adapters": "/home/yidatuo37/projects/week3/outputs/full/LR05", "dataset_dir": "/home/yidatuo37/projects/preference_alignment/data", "dataset": "dpo_preferences", "template": "qwen", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-06", "fp16": "true", "bf16": "false", "optim": "adamw_torch", "seed": "42", "cutoff_len": "2048", "num_train_epochs": "2.0", "output_dir": "/home/yidatuo37/projects/preference_alignment/outputs/dpo_lora", "max_steps": "-1"}
+/home/yidatuo37/projects/preference_alignment/configs/dpo_retrain.yaml
+  {"stage": "dpo", "dataset": "dpo_preferences", "template": "qwen", "cutoff_len": "2048", "pref_beta": "0.1", "pref_loss": "sigmoid", "max_steps": "-1"}
+/home/yidatuo37/projects/preference_alignment/configs/dpo_smoke.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "adapter_name_or_path": "/home/yidatuo37/projects/week3/outputs/full/LR05", "quantization_bit": "4", "stage": "dpo", "finetuning_type": "lora", "pref_loss": "sigmoid", "pref_beta": "0.1", "ref_model": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "ref_model_adapters": "/home/yidatuo37/projects/week3/outputs/full/LR05", "dataset_dir": "/home/yidatuo37/projects/preference_alignment/data", "dataset": "preference_dpo", "template": "qwen", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-6", "fp16": "true", "bf16": "false", "optim": "adamw_torch", "seed": "42", "cutoff_len": "512", "max_steps": "1", "output_dir": "/home/yidatuo37/projects/preference_alignment/outputs/dpo_smoke"}
+/home/yidatuo37/projects/preference_alignment/configs/dpo_train_v0.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "adapter_name_or_path": "/home/yidatuo37/projects/week3/outputs/full/LR05", "quantization_bit": "4", "stage": "dpo", "finetuning_type": "lora", "pref_loss": "sigmoid", "pref_beta": "0.1", "ref_model": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "ref_model_adapters": "/home/yidatuo37/projects/week3/outputs/full/LR05", "dataset_dir": "/home/yidatuo37/projects/preference_alignment/data", "dataset": "preference_dpo", "template": "qwen", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-6", "fp16": "true", "bf16": "false", "optim": "adamw_torch", "seed": "42", "cutoff_len": "1024", "num_train_epochs": "2.0", "output_dir": "/home/yidatuo37/projects/preference_alignment/outputs/dpo_lora"}
+/home/yidatuo37/projects/preference_alignment/configs/merge_dpo.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "adapter_name_or_path": "/home/yidatuo37/projects/preference_alignment/outputs/dpo_lora", "template": "qwen", "finetuning_type": "lora"}
+/home/yidatuo37/projects/train_identity/train_identity.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_target": "all", "quantization_bit": "4", "dataset": "identity", "dataset_dir": "/home/yidatuo37/projects/LLaMA-Factory/data", "template": "qwen", "cutoff_len": "512", "output_dir": "/home/yidatuo37/projects/train_identity/output", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "1", "learning_rate": "1.0e-4", "max_steps": "10", "fp16": "true", "bf16": "false"}
+/home/yidatuo37/projects/training/configs/lora_merge.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "adapter_name_or_path": "/home/yidatuo37/projects/training/outputs/lora_sft", "template": "qwen", "finetuning_type": "lora"}
+/home/yidatuo37/projects/training/configs/lora_stf.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8     ", "lora_alpha": "16   ", "lora_target": "all ", "dataset_dir": "/home/yidatuo37/projects/training/data", "dataset": "cleaned_alpaca", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/training/outputs/lora_sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4  ", "num_train_epochs": "1.0  ", "fp16": "true", "bf16": "false"}
+/home/yidatuo37/projects/vlm-lab/configs/coco_cn_predict_base.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/vlm-lab/models/qwen2-vl-2b-instruct", "stage": "sft", "finetuning_type": "lora", "quantization_bit": "4", "dataset_dir": "/home/yidatuo37/projects/vlm-lab/data/processed/coco-cn", "eval_dataset": "coco_cn_test", "template": "qwen2_vl", "cutoff_len": "1024", "fp16": "true", "bf16": "false", "seed": "42", "output_dir": "/home/yidatuo37/projects/vlm-lab/outputs/evaluation/coco-cn-base"}
+/home/yidatuo37/projects/vlm-lab/configs/coco_cn_predict_lora.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/vlm-lab/models/qwen2-vl-2b-instruct", "stage": "sft", "finetuning_type": "lora", "quantization_bit": "4", "dataset_dir": "/home/yidatuo37/projects/vlm-lab/data/processed/coco-cn", "eval_dataset": "coco_cn_test", "template": "qwen2_vl", "cutoff_len": "1024", "fp16": "true", "bf16": "false", "seed": "42", "output_dir": "/home/yidatuo37/projects/vlm-lab/outputs/evaluation/coco-cn-lora", "adapter_name_or_path": "/home/yidatuo37/projects/vlm-lab/outputs/adapters/qwen2-vl-coco-cn-lora"}
+/home/yidatuo37/projects/vlm-lab/configs/lora_sft.yaml
+  {"model_name_or_path": "models/qwen2-vl-2b-instruct", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_alpha": "16", "lora_dropout": "0.05", "lora_target": "q_proj,v_proj", "quantization_bit": "4", "dataset_dir": "data/processed/coco-cn", "dataset": "coco_cn_train", "eval_dataset": "coco_cn_val", "template": "qwen2_vl", "cutoff_len": "1024", "output_dir": "outputs/adapters/qwen2-vl-coco-cn-lora", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "16", "learning_rate": "0.0001", "num_train_epochs": "3", "fp16": "true", "bf16": "false", "seed": "42"}
+/home/yidatuo37/projects/week3/configs/E02.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/E02", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "2.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs/E03.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/E03", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs/E05.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/E05", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "5.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs/LR05.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/LR05", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-05", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs/LR10.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/LR10", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0001", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs/LR20.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/LR20", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs/R08.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_alpha": "16", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/R08", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs/R32.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/R32", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs/R64.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "64", "lora_alpha": "128", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/R64", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs/smoke_30.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "64", "lora_alpha": "128", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "smoke_30", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/smoke_30", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch", "max_steps": "8"}
+/home/yidatuo37/projects/week3/configs/smoke_50.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "64", "lora_alpha": "128", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "smoke_50", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/smoke_50", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch", "max_steps": "8"}
+/home/yidatuo37/projects/week3/configs/smoke_full.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "64", "lora_alpha": "128", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/smoke_full", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch", "max_steps": "8"}
+/home/yidatuo37/projects/week3/configs/smoke_test.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "64", "lora_alpha": "128", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/smoke_test", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch", "max_steps": "8"}
+/home/yidatuo37/projects/week3/configs_full/E02.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/full/E02", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "2.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs_full/E03.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/full/E03", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs_full/E05.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/full/E05", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "5.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs_full/LR05.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/full/LR05", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-05", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs_full/LR10.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/full/LR10", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0001", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs_full/LR20.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/full/LR20", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs_full/R08.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_alpha": "16", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/full/R08", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs_full/R32.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "32", "lora_alpha": "64", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/full/R32", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/configs_full/R64.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "64", "lora_alpha": "128", "lora_target": "all", "dataset_dir": "/home/yidatuo37/projects/week3/datasets", "dataset": "week3_train", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/week3/outputs/full/R64", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "0.0002", "num_train_epochs": "3.0", "fp16": "true", "bf16": "false", "eval_dataset": "week3_validation", "seed": "42", "lora_dropout": "0.05", "optim": "adamw_torch"}
+/home/yidatuo37/projects/week3/week2_original.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8     ", "lora_alpha": "16   ", "lora_target": "all ", "dataset_dir": "/home/yidatuo37/projects/training/data", "dataset": "cleaned_alpaca", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/training/outputs/lora_sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4  ", "num_train_epochs": "1.0  ", "fp16": "true", "bf16": "false"}
+/home/yidatuo37/projects/week7_multimodal_vlm/multimodal-vlm/configs/qwen2_vl_7b_qlora_sft.yaml
+  {"model_name_or_path": "~/models/Qwen2-VL-7B-Instruct", "template": "qwen2_vl", "stage": "sft", "finetuning_type": "lora", "quantization_bit": "4", "fp16": "true", "bf16": "false", "flash_attn": "sdpa", "lora_target": "all", "lora_rank": "16", "lora_alpha": "32", "lora_dropout": "0.05", "cutoff_len": "2048", "dataset_dir": "data/sft_dataset", "dataset": "vlm_sft_train", "eval_dataset": "vlm_sft_val", "output_dir": "outputs/RUN_ID/checkpoints", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "optim": "paged_adamw_8bit", "num_train_epochs": "3", "learning_rate": "1.0e-4", "seed": "42"}
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/configs/merge_dpo.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "adapter_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/adapter", "template": "qwen", "finetuning_type": "lora"}
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/training_config.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "stage": "dpo", "finetuning_type": "lora", "lora_rank": "16", "lora_alpha": "32", "lora_dropout": "0.05", "lora_target": "all", "pref_beta": "0.1", "pref_loss": "sigmoid", "dataset_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/data", "dataset": "dpo_mix_train", "eval_dataset": "dpo_mix_val", "template": "qwen", "cutoff_len": "2048", "output_dir": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/checkpoints", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "32", "learning_rate": "5.0e-06", "num_train_epochs": "1.5", "bf16": "false", "fp16": "true", "seed": "42", "quantization_bit": "4", "optim": "paged_adamw_8bit", "flash_attn": "sdpa"}
+/mnt/e/ST_intership/week2/finished/lora_stf.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8     ", "lora_alpha": "16   ", "lora_target": "all ", "dataset_dir": "/home/yidatuo37/projects/training/data", "dataset": "cleaned_alpaca", "template": "qwen", "cutoff_len": "1024", "output_dir": "/home/yidatuo37/projects/training/outputs/lora_sft", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "1.0e-4  ", "num_train_epochs": "1.0  ", "fp16": "true", "bf16": "false"}
+/mnt/e/ST_intership/week4/artifacts/dpo_lora.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "adapter_name_or_path": "/home/yidatuo37/projects/week3/outputs/full/LR05", "quantization_bit": "4", "stage": "dpo", "finetuning_type": "lora", "pref_loss": "sigmoid", "pref_beta": "0.1", "ref_model": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "ref_model_adapters": "/home/yidatuo37/projects/week3/outputs/full/LR05", "dataset_dir": "/home/yidatuo37/projects/preference_alignment/data", "dataset": "dpo_preferences", "template": "qwen", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-06", "fp16": "true", "bf16": "false", "optim": "adamw_torch", "seed": "42", "cutoff_len": "2048", "num_train_epochs": "2.0", "output_dir": "/home/yidatuo37/projects/preference_alignment/outputs/dpo_lora", "max_steps": "-1"}
+/mnt/e/ST_intership/week4/dpo_lora.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "adapter_name_or_path": "/home/yidatuo37/projects/week3/outputs/full/LR05", "quantization_bit": "4", "stage": "dpo", "finetuning_type": "lora", "pref_loss": "sigmoid", "pref_beta": "0.1", "ref_model": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "ref_model_adapters": "/home/yidatuo37/projects/week3/outputs/full/LR05", "dataset_dir": "/home/yidatuo37/projects/preference_alignment/data", "dataset": "dpo_preferences", "template": "qwen", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-06", "fp16": "true", "bf16": "false", "optim": "adamw_torch", "seed": "42", "cutoff_len": "2048", "num_train_epochs": "2.0", "output_dir": "/home/yidatuo37/projects/preference_alignment/outputs/dpo_lora", "max_steps": "-1"}
+/mnt/e/ST_intership/week4/week4/dpo_lora.yaml
+  {"model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "adapter_name_or_path": "/home/yidatuo37/projects/week3/outputs/full/LR05", "quantization_bit": "4", "stage": "dpo", "finetuning_type": "lora", "pref_loss": "sigmoid", "pref_beta": "0.1", "ref_model": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "ref_model_adapters": "/home/yidatuo37/projects/week3/outputs/full/LR05", "dataset_dir": "/home/yidatuo37/projects/preference_alignment/data", "dataset": "dpo_preferences", "template": "qwen", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "8", "learning_rate": "5.0e-06", "fp16": "true", "bf16": "false", "optim": "adamw_torch", "seed": "42", "cutoff_len": "2048", "num_train_epochs": "2.0", "output_dir": "/home/yidatuo37/projects/preference_alignment/outputs/dpo_lora", "max_steps": "-1"}
+/mnt/e/ST_intership/week5/artifacts/coco-cn-lora/coco_cn_predict_base.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/vlm-lab/models/qwen2-vl-2b-instruct", "stage": "sft", "finetuning_type": "lora", "quantization_bit": "4", "dataset_dir": "/home/yidatuo37/projects/vlm-lab/data/processed/coco-cn", "eval_dataset": "coco_cn_test", "template": "qwen2_vl", "cutoff_len": "1024", "fp16": "true", "bf16": "false", "seed": "42", "output_dir": "/home/yidatuo37/projects/vlm-lab/outputs/evaluation/coco-cn-base"}
+/mnt/e/ST_intership/week5/artifacts/coco-cn-lora/coco_cn_predict_lora.yaml
+  {"model_name_or_path": "/home/yidatuo37/projects/vlm-lab/models/qwen2-vl-2b-instruct", "stage": "sft", "finetuning_type": "lora", "quantization_bit": "4", "dataset_dir": "/home/yidatuo37/projects/vlm-lab/data/processed/coco-cn", "eval_dataset": "coco_cn_test", "template": "qwen2_vl", "cutoff_len": "1024", "fp16": "true", "bf16": "false", "seed": "42", "output_dir": "/home/yidatuo37/projects/vlm-lab/outputs/evaluation/coco-cn-lora", "adapter_name_or_path": "/home/yidatuo37/projects/vlm-lab/outputs/adapters/qwen2-vl-coco-cn-lora"}
+/mnt/e/ST_intership/week5/artifacts/coco-cn-lora/lora_sft.yaml
+  {"model_name_or_path": "models/qwen2-vl-2b-instruct", "stage": "sft", "finetuning_type": "lora", "lora_rank": "8", "lora_alpha": "16", "lora_dropout": "0.05", "lora_target": "q_proj,v_proj", "quantization_bit": "4", "dataset_dir": "data/processed/coco-cn", "dataset": "coco_cn_train", "eval_dataset": "coco_cn_val", "template": "qwen2_vl", "cutoff_len": "1024", "output_dir": "outputs/adapters/qwen2-vl-coco-cn-lora", "per_device_train_batch_size": "1", "gradient_accumulation_steps": "16", "learning_rate": "0.0001", "num_train_epochs": "3", "fp16": "true", "bf16": "false", "seed": "42"}
+/mnt/e/ST_intership/week7/llm-deploy-app/configs/merge_dpo_lora.yaml
+  {"template": "qwen", "finetuning_type": "lora"}
+
+===== 4. 数据文件候选与 dataset_info.json 字段映射 =====
+/home/yidatuo37/projects/LLaMA-Factory/data/alpaca_en_demo.json  (0.82 MiB)
+/home/yidatuo37/projects/LLaMA-Factory/data/alpaca_zh_demo.json  (0.61 MiB)
+/home/yidatuo37/projects/LLaMA-Factory/data/dataset_info.json  (0.02 MiB)
+  adgen_eval: {"hf_hub_url": "HasturOfficial/adgen", "columns": {"prompt": "content", "response": "summary"}}
+  adgen_train: {"hf_hub_url": "HasturOfficial/adgen", "columns": {"prompt": "content", "response": "summary"}}
+  agent_instruct: {"hf_hub_url": "THUDM/AgentInstruct", "formatting": "sharegpt"}
+  airoboros_de: {"hf_hub_url": "mayflowergmbh/airoboros-3.0_de"}
+  alpaca-gpt4_de: {"hf_hub_url": "mayflowergmbh/alpaca-gpt4_de"}
+  alpaca_cot: {"hf_hub_url": "QingyiSi/Alpaca-CoT"}
+  alpaca_en: {"hf_hub_url": "llamafactory/alpaca_en"}
+  alpaca_en_demo: {"file_name": "alpaca_en_demo.json"}
+  alpaca_gpt4_en: {"hf_hub_url": "llamafactory/alpaca_gpt4_en"}
+  alpaca_gpt4_zh: {"hf_hub_url": "llamafactory/alpaca_gpt4_zh"}
+  alpaca_zh: {"hf_hub_url": "llamafactory/alpaca_zh"}
+  alpaca_zh_demo: {"file_name": "alpaca_zh_demo.json"}
+  belle_0.5m: {"hf_hub_url": "BelleGroup/train_0.5M_CN"}
+  belle_1m: {"hf_hub_url": "BelleGroup/train_1M_CN"}
+  belle_2m: {"hf_hub_url": "BelleGroup/train_2M_CN"}
+  belle_dialog: {"hf_hub_url": "BelleGroup/generated_chat_0.4M"}
+  belle_math: {"hf_hub_url": "BelleGroup/school_math_0.25M"}
+  booksum_de: {"hf_hub_url": "mayflowergmbh/booksum_de"}
+  c4_demo: {"file_name": "c4_demo.jsonl", "columns": {"prompt": "text"}}
+  cci3_data: {"hf_hub_url": "BAAI/CCI3-Data", "columns": {"prompt": "text"}}
+  cci3_hq: {"hf_hub_url": "BAAI/CCI3-HQ", "columns": {"prompt": "text"}}
+  cci4_base: {"hf_hub_url": "BAAI/CCI4.0-M2-Base-v1", "columns": {"prompt": "text"}}
+  cci4_cot: {"hf_hub_url": "BAAI/CCI4.0-M2-CoT-v1", "columns": {"prompt": "text"}}
+  cci4_extra: {"hf_hub_url": "BAAI/CCI4.0-M2-Extra-v1", "columns": {"prompt": "text"}}
+  chinese_r1_distill: {"hf_hub_url": "Congliu/Chinese-DeepSeek-R1-Distill-data-110k-SFT"}
+  codealpaca: {"hf_hub_url": "sahil2801/CodeAlpaca-20k"}
+  coig_p: {"hf_hub_url": "m-a-p/COIG-P", "formatting": "sharegpt", "ranking": true, "columns": {"messages": "conversations", "chosen": "chosen", "rejected": "rejected"}}
+  cosmopedia: {"hf_hub_url": "HuggingFaceTB/cosmopedia", "columns": {"prompt": "prompt", "response": "text"}}
+  deepctrl: {}
+  dlr_web: {"hf_hub_url": "Attention1115/DLR-Web", "columns": {"prompt": "question", "response": "response"}}
+  dolly_15k_de: {"hf_hub_url": "mayflowergmbh/dolly-15k_de"}
+  dolphin_de: {"hf_hub_url": "mayflowergmbh/dolphin_de"}
+  dpo_en_demo: {"file_name": "dpo_en_demo.json", "formatting": "sharegpt", "ranking": true, "columns": {"messages": "conversations", "chosen": "chosen", "rejected": "rejected"}}
+  dpo_mix_en: {"hf_hub_url": "llamafactory/DPO-En-Zh-20k", "formatting": "sharegpt", "ranking": true, "columns": {"messages": "conversations", "chosen": "chosen", "rejected": "rejected"}}
+  dpo_mix_zh: {"hf_hub_url": "llamafactory/DPO-En-Zh-20k", "formatting": "sharegpt", "ranking": true, "columns": {"messages": "conversations", "chosen": "chosen", "rejected": "rejected"}}
+  dpo_zh_demo: {"file_name": "dpo_zh_demo.json", "formatting": "sharegpt", "ranking": true, "columns": {"messages": "conversations", "chosen": "chosen", "rejected": "rejected"}}
+  evol_instruct: {"hf_hub_url": "WizardLM/WizardLM_evol_instruct_V2_196k", "formatting": "sharegpt"}
+  evol_instruct_de: {"hf_hub_url": "mayflowergmbh/evol-instruct_de"}
+  fineweb: {"hf_hub_url": "HuggingFaceFW/fineweb", "columns": {"prompt": "text"}}
+  fineweb_edu: {"hf_hub_url": "HuggingFaceFW/fineweb-edu", "columns": {"prompt": "text"}}
+  firefly: {"hf_hub_url": "YeungNLP/firefly-train-1.1M", "columns": {"prompt": "input", "response": "target"}}
+  glaive_toolcall_100k: {"hf_hub_url": "hiyouga/glaive-function-calling-v2-sharegpt", "formatting": "sharegpt", "columns": {"messages": "conversations", "tools": "tools"}}
+  glaive_toolcall_en: {"hf_hub_url": "llamafactory/glaive_toolcall_en", "formatting": "sharegpt", "columns": {"messages": "conversations", "tools": "tools"}}
+  glaive_toolcall_en_demo: {"file_name": "glaive_toolcall_en_demo.json", "formatting": "sharegpt", "columns": {"messages": "conversations", "tools": "tools"}}
+  glaive_toolcall_zh: {"hf_hub_url": "llamafactory/glaive_toolcall_zh", "formatting": "sharegpt", "columns": {"messages": "conversations", "tools": "tools"}}
+  glaive_toolcall_zh_demo: {"file_name": "glaive_toolcall_zh_demo.json", "formatting": "sharegpt", "columns": {"messages": "conversations", "tools": "tools"}}
+  guanaco: {"hf_hub_url": "JosephusCheung/GuanacoDataset"}
+  identity: {"file_name": "identity.json"}
+  infinity_instruct: {"hf_hub_url": "BAAI/Infinity-Instruct", "formatting": "sharegpt"}
+  kto_en_demo: {"file_name": "kto_en_demo.json", "formatting": "sharegpt", "columns": {"messages": "messages", "kto_tag": "label"}}
+  kto_mix_en: {"hf_hub_url": "argilla/kto-mix-15k", "formatting": "sharegpt", "columns": {"messages": "completion", "kto_tag": "label"}}
+  lima: {"hf_hub_url": "llamafactory/lima", "formatting": "sharegpt"}
+  llava_150k_en: {"hf_hub_url": "BUAADreamer/llava-en-zh-300k", "formatting": "sharegpt", "columns": {"messages": "messages", "images": "images"}}
+  llava_150k_zh: {"hf_hub_url": "BUAADreamer/llava-en-zh-300k", "formatting": "sharegpt", "columns": {"messages": "messages", "images": "images"}}
+  llava_1k_en: {"hf_hub_url": "BUAADreamer/llava-en-zh-2k", "formatting": "sharegpt", "columns": {"messages": "messages", "images": "images"}}
+  llava_1k_zh: {"hf_hub_url": "BUAADreamer/llava-en-zh-2k", "formatting": "sharegpt", "columns": {"messages": "messages", "images": "images"}}
+  lmsys_chat: {"hf_hub_url": "lmsys/lmsys-chat-1m", "formatting": "sharegpt", "columns": {"messages": "conversation"}}
+  magpie_pro_300k: {"hf_hub_url": "Magpie-Align/Magpie-Pro-300K-Filtered", "formatting": "sharegpt"}
+  magpie_ultra: {"hf_hub_url": "argilla/magpie-ultra-v0.1", "columns": {"prompt": "instruction", "response": "response"}}
+  mathinstruct: {"hf_hub_url": "TIGER-Lab/MathInstruct", "columns": {"prompt": "instruction", "response": "output"}}
+  mllm_audio_demo: {"file_name": "mllm_audio_demo.json", "formatting": "sharegpt", "columns": {"messages": "messages", "audios": "audios"}}
+  mllm_demo: {"file_name": "mllm_demo.json", "formatting": "sharegpt", "columns": {"messages": "messages", "images": "images"}}
+  mllm_pt_demo: {"hf_hub_url": "BUAADreamer/mllm_pt_demo", "formatting": "sharegpt", "columns": {"messages": "messages", "images": "images"}}
+  mllm_video_audio_demo: {"file_name": "mllm_video_audio_demo.json", "formatting": "sharegpt", "columns": {"messages": "messages", "videos": "videos", "audios": "audios"}}
+  mllm_video_demo: {"file_name": "mllm_video_demo.json", "formatting": "sharegpt", "columns": {"messages": "messages", "videos": "videos"}}
+  nectar_rm: {"hf_hub_url": "AstraMindAI/RLAIF-Nectar", "ranking": true}
+  nectar_sft: {"hf_hub_url": "AstraMindAI/SFT-Nectar"}
+  neo_sft: {"hf_hub_url": "m-a-p/neo_sft_phase2", "formatting": "sharegpt"}
+  oasst_de: {"hf_hub_url": "mayflowergmbh/oasst_de"}
+  open_platypus: {"hf_hub_url": "garage-bAInd/Open-Platypus"}
+  open_r1_math: {"hf_hub_url": "llamafactory/OpenR1-Math-94k", "formatting": "sharegpt", "columns": {"messages": "messages"}}
+  open_thoughts: {"hf_hub_url": "llamafactory/OpenThoughts-114k", "formatting": "sharegpt", "columns": {"messages": "messages"}}
+  openo1_sft: {"hf_hub_url": "llamafactory/OpenO1-SFT", "columns": {"prompt": "prompt", "response": "response"}}
+  openorca: {"hf_hub_url": "Open-Orca/OpenOrca", "columns": {"prompt": "question", "response": "response", "system": "system_prompt"}}
+  openschnabeltier_de: {"hf_hub_url": "mayflowergmbh/openschnabeltier_de"}
+  orca_dpo_de: {"hf_hub_url": "mayflowergmbh/intel_orca_dpo_pairs_de", "ranking": true}
+  orca_pairs: {"hf_hub_url": "Intel/orca_dpo_pairs", "ranking": true, "columns": {"prompt": "question", "chosen": "chosen", "rejected": "rejected", "system": "system"}}
+  pile: {"hf_hub_url": "monology/pile-uncopyrighted", "columns": {"prompt": "text"}}
+  pokemon_cap: {"hf_hub_url": "llamafactory/pokemon-gpt4o-captions", "formatting": "sharegpt", "columns": {"messages": "conversations", "images": "images"}}
+  redpajama_v2: {"hf_hub_url": "togethercomputer/RedPajama-Data-V2", "columns": {"prompt": "raw_content"}}
+  refinedweb: {"hf_hub_url": "tiiuae/falcon-refinedweb", "columns": {"prompt": "content"}}
+  rlaif_v: {"hf_hub_url": "openbmb/RLAIF-V-Dataset", "ranking": true, "columns": {"prompt": "question", "chosen": "chosen", "rejected": "rejected", "images": "image"}}
+  rlhf_v: {"hf_hub_url": "llamafactory/RLHF-V", "formatting": "sharegpt", "ranking": true, "columns": {"messages": "conversations", "chosen": "chosen", "rejected": "rejected", "images": "images"}}
+  ruozhiba_gpt4: {"hf_hub_url": "hfl/ruozhiba_gpt4_turbo"}
+  sgsc_b2b_entities: {"hf_hub_url": "Nooxus-AI/NOO-Verified-Global-Entities", "formatting": "sharegpt", "columns": {"messages": "messages"}}
+  sharegpt4: {"hf_hub_url": "shibing624/sharegpt_gpt4", "formatting": "sharegpt"}
+  sharegpt_hyper: {"hf_hub_url": "totally-not-an-llm/sharegpt-hyperfiltered-3k", "formatting": "sharegpt"}
+  skypile: {"hf_hub_url": "Skywork/SkyPile-150B", "columns": {"prompt": "text"}}
+  slimorca: {"hf_hub_url": "Open-Orca/SlimOrca", "formatting": "sharegpt"}
+  starcoder_python: {"hf_hub_url": "bigcode/starcoderdata", "columns": {"prompt": "content"}}
+  stem_zh: {"hf_hub_url": "hfl/stem_zh_instruction"}
+  the_stack: {"hf_hub_url": "bigcode/the-stack", "columns": {"prompt": "content"}}
+  ultrachat_200k: {"hf_hub_url": "HuggingFaceH4/ultrachat_200k", "formatting": "sharegpt", "columns": {"messages": "messages"}}
+  ultrachat_de: {"hf_hub_url": "mayflowergmbh/ultra-chat_de"}
+  ultrafeedback: {"hf_hub_url": "llamafactory/ultrafeedback_binarized", "ranking": true, "columns": {"prompt": "instruction", "chosen": "chosen", "rejected": "rejected"}}
+  ultrafeedback_kto: {"hf_hub_url": "argilla/ultrafeedback-binarized-preferences-cleaned-kto", "columns": {"prompt": "prompt", "response": "completion", "kto_tag": "label"}}
+  vlfeedback: {"hf_hub_url": "Zhihui/VLFeedback", "formatting": "sharegpt", "ranking": true, "columns": {"messages": "conversations", "chosen": "chosen", "rejected": "rejected", "images": "images"}}
+  web_instruct: {"hf_hub_url": "TIGER-Lab/WebInstructSub", "columns": {"prompt": "question", "response": "answer"}}
+  webnovel: {"hf_hub_url": "zxbsmk/webnovel_cn"}
+  webqa: {"hf_hub_url": "suolyer/webqa", "columns": {"prompt": "input", "response": "output"}}
+  wiki_demo: {"file_name": "wiki_demo.txt", "columns": {"prompt": "text"}}
+  wikipedia_en: {"hf_hub_url": "olm/olm-wikipedia-20221220", "columns": {"prompt": "text"}}
+  wikipedia_zh: {"hf_hub_url": "pleisto/wikipedia-cn-20230720-filtered", "columns": {"prompt": "completion"}}
+  wikiqa: {"hf_hub_url": "wiki_qa", "columns": {"prompt": "question", "response": "answer"}}
+/home/yidatuo37/projects/LLaMA-Factory/data/dpo_en_demo.json  (1.50 MiB)
+/home/yidatuo37/projects/LLaMA-Factory/data/dpo_zh_demo.json  (0.81 MiB)
+/home/yidatuo37/projects/LLaMA-Factory/data/v1_dpo_demo.jsonl  (0.03 MiB)
+/home/yidatuo37/projects/LLaMA-Factory/data/v1_sft_demo.jsonl  (0.42 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/data/dataset_info.json  (0.00 MiB)
+  dpo_mix_train: {"file_name": "processed/dpo_train.jsonl", "formatting": "sharegpt", "ranking": true, "columns": {"messages": "conversations", "system": "system", "chosen": "chosen", "rejected": "rejected"}}
+  dpo_mix_val: {"file_name": "processed/dpo_val.jsonl", "formatting": "sharegpt", "ranking": true, "columns": {"messages": "conversations", "system": "system", "chosen": "chosen", "rejected": "rejected"}}
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/data/processed/dpo_test.jsonl  (1.97 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/data/processed/dpo_train.jsonl  (23.54 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/data/processed/dpo_val.jsonl  (2.00 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/data/raw/datasets--BAAI--Infinity-Preference/snapshots/2a68f42d60b1a315ea6d82cf294e4ee27b41c3a3/train-00000-of-00001.parquet  (205.12 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/data/dataset_info.json  (0.00 MiB)
+  dpo_mix_train: {"file_name": "processed/dpo_train.jsonl", "formatting": "sharegpt", "ranking": true, "columns": {"messages": "conversations", "system": "system", "chosen": "chosen", "rejected": "rejected"}}
+  dpo_mix_val: {"file_name": "processed/dpo_val.jsonl", "formatting": "sharegpt", "ranking": true, "columns": {"messages": "conversations", "system": "system", "chosen": "chosen", "rejected": "rejected"}}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/data/processed/dpo_test.jsonl  (1.97 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/data/processed/dpo_train.jsonl  (23.55 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/data/processed/dpo_val.jsonl  (2.00 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/data/raw/datasets--BAAI--Infinity-Preference/snapshots/2a68f42d60b1a315ea6d82cf294e4ee27b41c3a3/train-00000-of-00001.parquet  (205.12 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/agent_dpo_cand.jsonl  (0.05 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/agent_dpo_prod.jsonl  (0.05 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/dpo_cand/preference.jsonl  (0.19 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/dpo_prod/preference.jsonl  (0.19 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/sft_ref/preference.jsonl  (0.19 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/agent_quote_fix/dataset/dataset_info.json  (0.00 MiB)
+  toolace_quote_fix: {"file_name": "train.json", "formatting": "alpaca", "columns": {"prompt": "instruction", "query": "input", "response": "output", "system": "system"}}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/agent_quote_fix/dataset/train.json  (1.56 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/agent_dpo_cand.jsonl  (0.05 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/agent_dpo_prod.jsonl  (0.05 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/dpo_cand/preference.jsonl  (0.19 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/dpo_prod/preference.jsonl  (0.19 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/judge_vs_dpo_prod.jsonl  (0.02 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/judge_vs_sft_ref.jsonl  (0.02 MiB)
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/sft_ref/preference.jsonl  (0.19 MiB)
+/home/yidatuo37/projects/preference_alignment/data/custom/custom_preferences.jsonl  (0.46 MiB)
+/home/yidatuo37/projects/preference_alignment/data/dataset_info.json  (0.00 MiB)
+  dpo_preferences: {"file_name": "dpo_train.json", "formatting": "alpaca", "ranking": true, "columns": {"prompt": "instruction", "query": "input", "chosen": "chosen", "rejected": "rejected"}}
+/home/yidatuo37/projects/preference_alignment/data/dpo_train.json  (0.68 MiB)
+/home/yidatuo37/projects/react-agent-sft/outputs/20261124-141711/dataset_info.json  (0.00 MiB)
+  toolace: {"file_name": "train.json", "formatting": "alpaca", "columns": {"prompt": "instruction", "query": "input", "response": "output", "system": "system"}}
+/home/yidatuo37/projects/training/data/cleaned/cleaned_alpaca.json  (11.90 MiB)
+/home/yidatuo37/projects/training/data/cleaned/cleaned_sharegpt.json  (6.43 MiB)
+/home/yidatuo37/projects/training/data/dataset_info.json  (0.00 MiB)
+  cleaned_alpaca: {"file_name": "cleaned/cleaned_alpaca.json", "formatting": "alpaca", "columns": {"prompt": "instruction", "query": "input", "response": "output"}}
+/home/yidatuo37/projects/training/data/normalized/alpaca_gpt4_zh_2k.json  (1.40 MiB)
+/home/yidatuo37/projects/training/data/normalized/sharegpt_zh_1k.json  (3.84 MiB)
+/home/yidatuo37/projects/training/data/raw/alpaca_gpt4_data_zh.json  (33.47 MiB)
+/home/yidatuo37/projects/training/data/raw/sharegpt_zh_38K.json  (147.90 MiB)
+/home/yidatuo37/projects/training/reports/alpaca_gpt4_zh_manifest.json  (0.00 MiB)
+/home/yidatuo37/projects/training/reports/sharegpt_zh_manifest.json  (0.00 MiB)
+/home/yidatuo37/projects/vlm-lab/data/processed/coco-cn/dataset_info.json  (0.00 MiB)
+  coco_cn_test: {"file_name": "test.json", "formatting": "sharegpt", "columns": {"messages": "conversations", "images": "images"}}
+  coco_cn_train: {"file_name": "train.json", "formatting": "sharegpt", "columns": {"messages": "conversations", "images": "images"}}
+  coco_cn_val: {"file_name": "val.json", "formatting": "sharegpt", "columns": {"messages": "conversations", "images": "images"}}
+/home/yidatuo37/projects/vlm-lab/data/processed/coco-cn/test.json  (0.02 MiB)
+/home/yidatuo37/projects/vlm-lab/data/processed/coco-cn/train.json  (0.08 MiB)
+/home/yidatuo37/projects/week3/datasets/dataset_info.json  (0.00 MiB)
+  smoke_30: {"file_name": "smoke_30.json", "formatting": "alpaca", "columns": {"prompt": "instruction", "query": "input", "response": "output"}}
+  smoke_50: {"file_name": "smoke_50.json", "formatting": "alpaca", "columns": {"prompt": "instruction", "query": "input", "response": "output"}}
+  week3_train: {"file_name": "week3_train.json", "formatting": "alpaca", "columns": {"prompt": "instruction", "query": "input", "response": "output"}}
+  week3_validation: {"file_name": "week3_validation.json", "formatting": "alpaca", "columns": {"prompt": "instruction", "query": "input", "response": "output"}}
+/home/yidatuo37/projects/week3/datasets/week3_train.json  (1.68 MiB)
+/home/yidatuo37/projects/week3/datasets/week3_validation.json  (0.19 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/accountant_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/advanced_mathematics_dev.csv  (0.01 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/art_studies_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/basic_medicine_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/business_administration_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/chinese_language_and_literature_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/civil_servant_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/clinical_medicine_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/college_chemistry_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/college_economics_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/college_physics_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/college_programming_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/computer_architecture_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/computer_network_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/discrete_mathematics_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/education_science_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/electrical_engineer_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/environmental_impact_assessment_engineer_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/fire_engineer_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/high_school_biology_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/high_school_chemistry_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/high_school_chinese_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/high_school_geography_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/high_school_history_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/high_school_mathematics_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/high_school_physics_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/high_school_politics_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/ideological_and_moral_cultivation_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/law_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/legal_professional_dev.csv  (0.01 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/logic_dev.csv  (0.01 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/mao_zedong_thought_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/marxism_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/metrology_engineer_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/middle_school_biology_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/middle_school_chemistry_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/middle_school_geography_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/middle_school_history_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/middle_school_mathematics_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/middle_school_physics_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/middle_school_politics_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/modern_chinese_history_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/operating_system_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/physician_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/plant_protection_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/probability_and_statistics_dev.csv  (0.01 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/professional_tour_guide_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/sports_science_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/tax_accountant_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/teacher_qualification_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/urban_and_rural_planner_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/dev/veterinary_medicine_dev.csv  (0.00 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/accountant_test.csv  (0.16 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/advanced_mathematics_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/art_studies_test.csv  (0.03 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/basic_medicine_test.csv  (0.02 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/business_administration_test.csv  (0.07 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/chinese_language_and_literature_test.csv  (0.03 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/civil_servant_test.csv  (0.17 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/clinical_medicine_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/college_chemistry_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/college_economics_test.csv  (0.11 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/college_physics_test.csv  (0.05 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/college_programming_test.csv  (0.07 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/computer_architecture_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/computer_network_test.csv  (0.03 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/discrete_mathematics_test.csv  (0.03 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/education_science_test.csv  (0.05 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/electrical_engineer_test.csv  (0.06 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/environmental_impact_assessment_engineer_test.csv  (0.08 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/fire_engineer_test.csv  (0.07 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/high_school_biology_test.csv  (0.05 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/high_school_chemistry_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/high_school_chinese_test.csv  (0.10 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/high_school_geography_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/high_school_history_test.csv  (0.05 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/high_school_mathematics_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/high_school_physics_test.csv  (0.06 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/high_school_politics_test.csv  (0.08 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/ideological_and_moral_cultivation_test.csv  (0.03 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/law_test.csv  (0.07 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/legal_professional_test.csv  (0.11 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/logic_test.csv  (0.13 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/mao_zedong_thought_test.csv  (0.05 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/marxism_test.csv  (0.03 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/metrology_engineer_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/middle_school_biology_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/middle_school_chemistry_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/middle_school_geography_test.csv  (0.02 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/middle_school_history_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/middle_school_mathematics_test.csv  (0.03 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/middle_school_physics_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/middle_school_politics_test.csv  (0.07 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/modern_chinese_history_test.csv  (0.04 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/operating_system_test.csv  (0.03 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/physician_test.csv  (0.08 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/plant_protection_test.csv  (0.03 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/probability_and_statistics_test.csv  (0.05 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/professional_tour_guide_test.csv  (0.03 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/sports_science_test.csv  (0.03 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/tax_accountant_test.csv  (0.16 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/teacher_qualification_test.csv  (0.10 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/urban_and_rural_planner_test.csv  (0.10 MiB)
+/home/yidatuo37/projects/week3/opencompass_eval/data_cache/data/ceval/formal_ceval/test/veterinary_medicine_test.csv  (0.03 MiB)
+/home/yidatuo37/projects/week7_multimodal_vlm/multimodal-vlm/data/prompts/day23_eval_matrix.json  (0.00 MiB)
+/mnt/e/ST_intership/DPO_retrained/20261125-001809/evaluation/sft_ref/preference.jsonl  (0.19 MiB)
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/agent_dpo_cand.jsonl  (0.05 MiB)
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/agent_dpo_prod.jsonl  (0.05 MiB)
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/dpo_cand/preference.jsonl  (0.19 MiB)
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/dpo_prod/preference.jsonl  (0.19 MiB)
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/judge_vs_dpo_prod.jsonl  (0.02 MiB)
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/judge_vs_sft_ref.jsonl  (0.02 MiB)
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/sft_ref/preference.jsonl  (0.19 MiB)
+/mnt/e/ST_intership/week2/alpaca_gpt4_zh_manifest.json  (0.00 MiB)
+/mnt/e/ST_intership/week2/cleaned_alpaca.json  (11.90 MiB)
+/mnt/e/ST_intership/week2/cleaned_sharegpt.json  (6.43 MiB)
+/mnt/e/ST_intership/week2/finished/数据集归档/alpaca_gpt4_zh_manifest.json  (0.00 MiB)
+/mnt/e/ST_intership/week2/finished/数据集归档/sharegpt_zh_manifest.json  (0.00 MiB)
+/mnt/e/ST_intership/week2/finished/清洗后数据集及脚本/cleaned_alpaca.json  (11.90 MiB)
+/mnt/e/ST_intership/week2/finished/清洗后数据集及脚本/cleaned_sharegpt.json  (6.43 MiB)
+/mnt/e/ST_intership/week4/dpo_train.json  (0.54 MiB)
+/mnt/e/ST_intership/week4/week4/dpo_train.json  (0.54 MiB)
+/mnt/e/ST_intership/week6/error_analysis/dpo_baseline.jsonl  (0.01 MiB)
+/mnt/e/ST_intership/week6/error_analysis/dpo_prompt_optimized.jsonl  (0.02 MiB)
+/mnt/e/ST_intership/week6/error_analysis/sft_prompt_optimized.jsonl  (0.02 MiB)
+/mnt/e/ST_intership/week6/react-agent-sft/20261124-141711/dataset_info.json  (0.00 MiB)
+  toolace: {"file_name": "train.json", "formatting": "alpaca", "columns": {"prompt": "instruction", "query": "input", "response": "output", "system": "system"}}
+/mnt/e/ST_intership/week6/react-tool-use-sft/20261124-101827/data/dataset_info.json  (0.00 MiB)
+  react_tool_use: {"file_name": "react_sft.json", "formatting": "alpaca", "columns": {"prompt": "instruction", "query": "input", "response": "output", "system": "system"}}
+/mnt/e/ST_intership/week6/react-tool-use-sft/20261124-101827/data/react_sft.json  (0.17 MiB)
+/mnt/e/ST_intership/week6/week6/react_sft.json  (0.16 MiB)
+
+===== 5. 模型权重目录及模型类型 =====
+
+/home/yidatuo37/projects/llm-deploy-app/artifacts/models/qwen2-vl-7b-awq-local
+  权重相关文件 2 个，共 6.45 GiB
+  文件名: model-00001-of-00002.safetensors, model-00002-of-00002.safetensors
+  config.json
+    {"model_type": "qwen2_vl", "vocab_size": 152064, "torch_dtype": "float16", "quantization_config": {"quant_method": "awq", "bits": 4, "group_size": 128, "version": "gemm"}}
+  preprocessor_config.json
+  tokenizer.json
+  tokenizer_config.json
+  model.safetensors.index.json
+
+/home/yidatuo37/projects/llm-deploy-app/artifacts/models/qwen2-vl-7b-awq-processor-fix
+  权重相关文件 2 个，共 6.45 GiB
+  文件名: model-00001-of-00002.safetensors, model-00002-of-00002.safetensors
+  config.json
+    {"model_type": "qwen2_vl", "vocab_size": 152064, "torch_dtype": "float16", "quantization_config": {"quant_method": "awq", "bits": 4, "group_size": 128, "version": "gemm"}}
+  preprocessor_config.json
+  tokenizer.json
+  tokenizer_config.json
+  model.safetensors.index.json
+
+/home/yidatuo37/projects/llm-deploy-app/artifacts/models/qwen2.5-7b-dpo-awq
+  权重相关文件 2 个，共 5.16 GiB
+  文件名: model-00001-of-00002.safetensors, model-00002-of-00002.safetensors
+  config.json
+    {"model_type": "qwen2", "vocab_size": 152064, "torch_dtype": "float16", "dtype": "float16", "quantization_config": {"quant_method": "compressed-tensors", "version": "0.11.0"}}
+  tokenizer.json
+  tokenizer_config.json
+  model.safetensors.index.json
+
+/home/yidatuo37/projects/llm-deploy-app/artifacts/models/qwen2.5-7b-dpo-awq-sm75
+  权重相关文件 9 个，共 5.19 GiB
+  文件名: model-00001.safetensors, model-00002.safetensors, model-00003.safetensors, model-00004.safetensors, model-00005.safetensors, model-00006.safetensors, model-00007.safetensors, model-00008.safetensors
+  config.json
+    {"model_type": "qwen2", "vocab_size": 152064, "torch_dtype": "float16", "dtype": "float16", "quantization_config": {"quant_method": "awq", "bits": 4, "group_size": 128, "version": "gemm"}}
+  tokenizer.json
+  tokenizer_config.json
+  model.safetensors.index.json
+
+/home/yidatuo37/projects/llm-deploy-app/artifacts/models/qwen2.5-7b-dpo-fp16
+  权重相关文件 4 个，共 14.19 GiB
+  文件名: model-00001-of-00004.safetensors, model-00002-of-00004.safetensors, model-00003-of-00004.safetensors, model-00004-of-00004.safetensors
+  config.json
+    {"model_type": "qwen2", "vocab_size": 152064, "dtype": "float16"}
+  tokenizer.json
+  tokenizer_config.json
+  model.safetensors.index.json
+
+/home/yidatuo37/projects/llm-deploy-app/artifacts/models/qwen2.5-7b-dpo-gptq
+  权重相关文件 1 个，共 5.19 GiB
+  文件名: model.safetensors
+  config.json
+    {"model_type": "qwen2", "vocab_size": 152064, "torch_dtype": "bfloat16", "dtype": "float16", "quantization_config": {"quant_method": "gptq", "bits": 4, "group_size": 128}}
+  quantize_config.json
+    {"quant_method": "gptq", "bits": 4, "group_size": 128}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/adapter
+  权重相关文件 1 个，共 0.15 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "peft_type": "LORA", "r": 16}
+
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/agent_adapter
+  权重相关文件 1 个，共 0.01 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/merged", "peft_type": "LORA", "r": 8}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/checkpoints
+  权重相关文件 1 个，共 0.15 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "peft_type": "LORA", "r": 16}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/merged
+  权重相关文件 4 个，共 14.19 GiB
+  文件名: model-00001-of-00004.safetensors, model-00002-of-00004.safetensors, model-00003-of-00004.safetensors, model-00004-of-00004.safetensors
+  config.json
+    {"model_type": "qwen2", "vocab_size": 152064, "dtype": "float16"}
+  tokenizer.json
+  tokenizer_config.json
+  model.safetensors.index.json
+
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/adapter
+  权重相关文件 1 个，共 0.15 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16", "peft_type": "LORA", "r": 16}
+
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/agent_adapter
+  权重相关文件 1 个，共 0.01 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/merged", "peft_type": "LORA", "r": 8}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/agent_quote_fix/adapter
+  权重相关文件 1 个，共 0.01 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/merged", "peft_type": "LORA", "r": 8}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/merged
+  权重相关文件 4 个，共 14.19 GiB
+  文件名: model-00001-of-00004.safetensors, model-00002-of-00004.safetensors, model-00003-of-00004.safetensors, model-00004-of-00004.safetensors
+  config.json
+    {"model_type": "qwen2", "vocab_size": 152064, "dtype": "float16"}
+  tokenizer.json
+  tokenizer_config.json
+  model.safetensors.index.json
+
+/home/yidatuo37/projects/preference-alignment/outputs/sft_ref_fp16
+  权重相关文件 4 个，共 14.19 GiB
+  文件名: model-00001-of-00004.safetensors, model-00002-of-00004.safetensors, model-00003-of-00004.safetensors, model-00004-of-00004.safetensors
+  config.json
+    {"model_type": "qwen2", "vocab_size": 152064, "dtype": "float16"}
+  tokenizer.json
+  tokenizer_config.json
+  model.safetensors.index.json
+
+/home/yidatuo37/projects/preference_alignment/outputs/dpo_lora
+  权重相关文件 1 个，共 0.30 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 32}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/preference_alignment/outputs/dpo_lora_v0
+  权重相关文件 1 个，共 0.30 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 32}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/preference_alignment/outputs/dpo_merged
+  权重相关文件 9 个，共 14.19 GiB
+  文件名: model-00001-of-00009.safetensors, model-00002-of-00009.safetensors, model-00003-of-00009.safetensors, model-00004-of-00009.safetensors, model-00005-of-00009.safetensors, model-00006-of-00009.safetensors, model-00007-of-00009.safetensors, model-00008-of-00009.safetensors
+  config.json
+    {"model_type": "qwen2", "vocab_size": 152064, "dtype": "float16"}
+  tokenizer.json
+  tokenizer_config.json
+  model.safetensors.index.json
+
+/home/yidatuo37/projects/preference_alignment/outputs/dpo_smoke
+  权重相关文件 1 个，共 0.30 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 32}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/react-agent-sft/outputs/20261124-141711/sft_adapter
+  权重相关文件 1 个，共 0.01 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/projects/preference_alignment/outputs/dpo_merged", "peft_type": "LORA", "r": 8}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/train_identity/output
+  权重相关文件 1 个，共 0.08 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 8}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/training/outputs/lora_sft
+  权重相关文件 1 个，共 0.08 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 8}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/training/outputs/qwen2.5-7b-lora-merged
+  权重相关文件 9 个，共 14.19 GiB
+  文件名: model-00001-of-00009.safetensors, model-00002-of-00009.safetensors, model-00003-of-00009.safetensors, model-00004-of-00009.safetensors, model-00005-of-00009.safetensors, model-00006-of-00009.safetensors, model-00007-of-00009.safetensors, model-00008-of-00009.safetensors
+  config.json
+    {"model_type": "qwen2", "vocab_size": 152064, "dtype": "bfloat16"}
+  tokenizer.json
+  tokenizer_config.json
+  model.safetensors.index.json
+
+/home/yidatuo37/projects/vlm-lab/models/qwen2-vl-2b-instruct
+  权重相关文件 2 个，共 4.11 GiB
+  文件名: model-00001-of-00002.safetensors, model-00002-of-00002.safetensors
+  config.json
+    {"model_type": "qwen2_vl", "vocab_size": 151936, "torch_dtype": "bfloat16"}
+  preprocessor_config.json
+  tokenizer.json
+  tokenizer_config.json
+  model.safetensors.index.json
+
+/home/yidatuo37/projects/vlm-lab/outputs/adapters/qwen2-vl-coco-cn-lora
+  权重相关文件 1 个，共 0.00 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "models/qwen2-vl-2b-instruct", "peft_type": "LORA", "r": 8}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/full/E02
+  权重相关文件 1 个，共 0.30 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 32}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/full/E03
+  权重相关文件 1 个，共 0.30 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 32}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/full/E05
+  权重相关文件 1 个，共 0.30 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 32}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/full/LR05
+  权重相关文件 1 个，共 0.30 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 32}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/full/LR10
+  权重相关文件 1 个，共 0.30 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 32}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/full/LR20
+  权重相关文件 1 个，共 0.30 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 32}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/full/R08
+  权重相关文件 1 个，共 0.08 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 8}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/full/R32
+  权重相关文件 1 个，共 0.30 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 32}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/full/R64
+  权重相关文件 1 个，共 0.60 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 64}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/smoke_30
+  权重相关文件 1 个，共 0.60 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 64}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/smoke_50
+  权重相关文件 1 个，共 0.60 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 64}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/smoke_full
+  权重相关文件 1 个，共 0.60 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 64}
+  tokenizer.json
+  tokenizer_config.json
+
+/home/yidatuo37/projects/week3/outputs/smoke_test
+  权重相关文件 1 个，共 0.60 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master", "peft_type": "LORA", "r": 64}
+  tokenizer.json
+  tokenizer_config.json
+
+/mnt/e/ST_intership/week6/react-agent-sft/20261124-141711/sft_adapter
+  权重相关文件 1 个，共 0.01 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/projects/preference_alignment/outputs/dpo_merged", "peft_type": "LORA", "r": 8}
+  tokenizer.json
+  tokenizer_config.json
+
+/mnt/e/ST_intership/week6/react-tool-use-sft/20261124-101827/sft_adapter
+  权重相关文件 1 个，共 0.01 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/projects/preference_alignment/outputs/dpo_merged", "peft_type": "LORA", "r": 8}
+  tokenizer.json
+  tokenizer_config.json
+
+/mnt/e/ST_intership/week6/week6/sft_adapter
+  权重相关文件 1 个，共 0.01 GiB
+  文件名: adapter_model.safetensors
+  adapter_config.json
+    {"base_model_name_or_path": "/home/yidatuo37/projects/preference_alignment/outputs/dpo_merged", "peft_type": "LORA", "r": 8}
+  tokenizer.json
+  tokenizer_config.json
+
+/mnt/e/ST_intership/week7/week7/models/qwen2.5-7b-dpo-awq-sm75
+  权重相关文件 9 个，共 5.19 GiB
+  文件名: model-00001.safetensors, model-00002.safetensors, model-00003.safetensors, model-00004.safetensors, model-00005.safetensors, model-00006.safetensors, model-00007.safetensors, model-00008.safetensors
+  config.json
+    {"model_type": "qwen2", "vocab_size": 152064, "torch_dtype": "float16", "dtype": "float16", "quantization_config": {"quant_method": "awq", "bits": 4, "group_size": 128, "version": "gemm"}}
+  tokenizer.json
+  tokenizer_config.json
+  model.safetensors.index.json
+
+/mnt/e/ST_intership/week7/week7/models/qwen2.5-7b-dpo-gptq
+  权重相关文件 1 个，共 5.19 GiB
+  文件名: model.safetensors
+  config.json
+    {"model_type": "qwen2", "vocab_size": 152064, "torch_dtype": "bfloat16", "dtype": "float16", "quantization_config": {"quant_method": "gptq", "bits": 4, "group_size": 128}}
+  quantize_config.json
+    {"quant_method": "gptq", "bits": 4, "group_size": 128}
+  tokenizer.json
+  tokenizer_config.json
+
+===== 6. 训练指标摘要与 Week 1–7 报告、日志、脚本路径 =====
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/agent_adapter/trainer_state.json
+  {"global_step": 144, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/checkpoints/trainer_state.json
+  {"global_step": 282, "best_metric": 0.6953125, "best_model_checkpoint": "/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/checkpoints/checkpoint-40", "min_eval_loss_and_step": [0.727857232093811, 282]}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/agent_adapter/trainer_state.json
+  {"global_step": 144, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/agent_quote_fix/adapter/trainer_state.json
+  {"global_step": 174, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/preference_alignment/outputs/dpo_lora/trainer_state.json
+  {"global_step": 176, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/preference_alignment/outputs/dpo_lora_v0/trainer_state.json
+  {"global_step": 198, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/preference_alignment/outputs/dpo_smoke/trainer_state.json
+  {"global_step": 1, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/react-agent-sft/outputs/20261124-141711/sft_adapter/trainer_state.json
+  {"global_step": 144, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/train_identity/output/trainer_state.json
+  {"global_step": 10, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/training/outputs/lora_sft/trainer_state.json
+  {"global_step": 880, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/vlm-lab/outputs/adapters/qwen2-vl-coco-cn-lora/trainer_state.json
+  {"global_step": 39, "best_metric": 1.98634934425354, "best_model_checkpoint": "outputs/adapters/qwen2-vl-coco-cn-lora/checkpoint-39", "min_eval_loss_and_step": [1.98634934425354, 39]}
+/home/yidatuo37/projects/week3/outputs/full/E02/trainer_state.json
+  {"global_step": 250, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": [1.4380040168762207, 125]}
+/home/yidatuo37/projects/week3/outputs/full/E03/trainer_state.json
+  {"global_step": 375, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": [1.4518924951553345, 125]}
+/home/yidatuo37/projects/week3/outputs/full/E05/trainer_state.json
+  {"global_step": 625, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": [1.4665570259094238, 125]}
+/home/yidatuo37/projects/week3/outputs/full/LR05/trainer_state.json
+  {"global_step": 375, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": [1.44329833984375, 125]}
+/home/yidatuo37/projects/week3/outputs/full/LR10/trainer_state.json
+  {"global_step": 375, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": [1.435275673866272, 125]}
+/home/yidatuo37/projects/week3/outputs/full/LR20/trainer_state.json
+  {"global_step": 375, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": [1.4529707431793213, 125]}
+/home/yidatuo37/projects/week3/outputs/full/R08/trainer_state.json
+  {"global_step": 375, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": [1.4426031112670898, 125]}
+/home/yidatuo37/projects/week3/outputs/full/R32/trainer_state.json
+  {"global_step": 375, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": [1.4513496160507202, 125]}
+/home/yidatuo37/projects/week3/outputs/full/R64/trainer_state.json
+  {"global_step": 375, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": [1.4670993089675903, 125]}
+/home/yidatuo37/projects/week3/outputs/smoke_30/trainer_state.json
+  {"global_step": 8, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/week3/outputs/smoke_50/trainer_state.json
+  {"global_step": 8, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/week3/outputs/smoke_full/trainer_state.json
+  {"global_step": 8, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/week3/outputs/smoke_test/trainer_state.json
+  {"global_step": 8, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": [1.5900226831436157, 8]}
+/mnt/e/ST_intership/week6/react-agent-sft/20261124-141711/sft_adapter/trainer_state.json
+  {"global_step": 144, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/mnt/e/ST_intership/week6/react-tool-use-sft/20261124-101827/sft_adapter/trainer_state.json
+  {"global_step": 39, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/mnt/e/ST_intership/week6/week6/sft_adapter/trainer_state.json
+  {"global_step": 39, "best_metric": null, "best_model_checkpoint": null, "min_eval_loss_and_step": null}
+/home/yidatuo37/projects/llm-deploy-app/benchmarks/eval_quant_compare.py
+/home/yidatuo37/projects/llm-deploy-app/docs/quantization_benchmark_report.md
+/home/yidatuo37/projects/llm-deploy-app/logs/week7_deploy_log.md
+/home/yidatuo37/projects/llm-deploy-app/scripts/services.py
+/home/yidatuo37/projects/llm-deploy-app/scripts/start_gradio.sh
+/home/yidatuo37/projects/llm-deploy-app/scripts/start_vllm_dpo.sh
+/home/yidatuo37/projects/llm-deploy-app/scripts/start_vllm_vlm.sh
+/home/yidatuo37/projects/llm-deploy-app/scripts/verify_app.py
+/home/yidatuo37/projects/opencompass_eval/opencompass/opencompass/configs/datasets/ChartQAPro/ChartQAPro_vlmevalkit_gen.py
+/home/yidatuo37/projects/opencompass_eval/opencompass/opencompass/configs/datasets/math/deprecated_math_agent_evaluatorv2_gen_861b4f.py
+/home/yidatuo37/projects/opencompass_eval/opencompass/opencompass/configs/datasets/math/math_agent_evaluatorv2_gen_0c1b4e.py
+/home/yidatuo37/projects/opencompass_eval/opencompass/opencompass/openicl/icl_evaluator/icl_agent_evaluator.py
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-234907/evaluation/evaluation_report.md
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/evaluation/evaluation_report.md
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/agent_adapter/all_results.json
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/checkpoints/all_results.json
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/checkpoints/eval_results.json
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/agent_toolace_candidate.jsonl
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/agent_toolace_production_reference.jsonl
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/evaluation_report.md
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/opencompass/dpo_cand/20261126_005441/summary/summary_20261126_005441.csv
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/opencompass/dpo_cand/20261126_190448/summary/summary_20261126_190448.csv
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/opencompass/dpo_prod/20261125_234836/summary/summary_20261125_234836.csv
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/opencompass/dpo_prod/20261126_164139/summary/summary_20261126_164139.csv
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/opencompass/sft_ref/20261125_223959/summary/summary_20261125_223959.csv
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/opencompass/sft_ref/20261126_020923/summary/summary_20261126_020923.csv
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/agent_adapter/all_results.json
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/agent_quote_fix/adapter/all_results.json
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/agent_quote_fix/project/evaluate_toolace.py
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/agent_quote_fix/toolace.jsonl
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/agent_toolace_candidate.jsonl
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/agent_toolace_production_reference.jsonl
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/evaluation_report.md
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/opencompass/dpo_cand/20261127_163814/summary/summary_20261127_163814.csv
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/opencompass/dpo_prod/20261126_164139/summary/summary_20261126_164139.csv
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/evaluation/opencompass/sft_ref/20261126_020923/summary/summary_20261126_020923.csv
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809-reeval-loss/stages/quote_toolace.done
+/home/yidatuo37/projects/preference_alignment/dpo_retraining.zip
+/home/yidatuo37/projects/preference_alignment/outputs/dpo_lora/all_results.json
+/home/yidatuo37/projects/preference_alignment/outputs/dpo_lora_v0/all_results.json
+/home/yidatuo37/projects/preference_alignment/outputs/dpo_smoke/all_results.json
+/home/yidatuo37/projects/react-agent-sft/evaluate_toolace.py
+/home/yidatuo37/projects/react-agent-sft/evaluate_toolace.py:Zone.Identifier
+/home/yidatuo37/projects/react-agent-sft/outputs/20261124-141711/evaluation_report.md
+/home/yidatuo37/projects/react-agent-sft/outputs/20261124-141711/sft_adapter/all_results.json
+/home/yidatuo37/projects/react-agent-sft/outputs/20261124-141711/toolace_baseline.jsonl
+/home/yidatuo37/projects/react-agent-sft/outputs/20261124-141711/toolace_fine_tuned.jsonl
+/home/yidatuo37/projects/react-agent-sft/prepare_toolace.py
+/home/yidatuo37/projects/react-agent-sft/prepare_toolace.py:Zone.Identifier
+/home/yidatuo37/projects/train_identity/output/all_results.json
+/home/yidatuo37/projects/training/outputs/lora_sft/all_results.json
+/home/yidatuo37/projects/vlm-lab/data/annotations/hallucination_cases.csv
+/home/yidatuo37/projects/vlm-lab/outputs/adapters/qwen2-vl-coco-cn-lora/all_results.json
+/home/yidatuo37/projects/vlm-lab/outputs/adapters/qwen2-vl-coco-cn-lora/eval_results.json
+/home/yidatuo37/projects/vlm-lab/outputs/attention/attention-landscape/heatmap.png
+/home/yidatuo37/projects/vlm-lab/outputs/attention/attention-landscape-entity-layer19-20261112-140827/heatmap.png
+/home/yidatuo37/projects/vlm-lab/outputs/attention/attention-table/heatmap.png
+/home/yidatuo37/projects/vlm-lab/outputs/attention/attention-table-entity-layer19-20261112-140827/heatmap.png
+/home/yidatuo37/projects/vlm-lab/outputs/attention/attention-ui/heatmap.png
+/home/yidatuo37/projects/vlm-lab/outputs/attention/attention-ui-entity-layer13-20261112-140258/heatmap.png
+/home/yidatuo37/projects/vlm-lab/outputs/attention/attention-ui-entity-layer19-20261112-140258/heatmap.png
+/home/yidatuo37/projects/vlm-lab/outputs/attention/attention-ui-entity-layer7-20261112-140258/heatmap.png
+/home/yidatuo37/projects/vlm-lab/outputs/attention/attention-ui-retry/heatmap.png
+/home/yidatuo37/projects/vlm-lab/outputs/evaluation/coco-cn-base/all_results.json
+/home/yidatuo37/projects/vlm-lab/outputs/evaluation/coco-cn-base/predict_results.json
+/home/yidatuo37/projects/vlm-lab/outputs/evaluation/coco-cn-lora/all_results.json
+/home/yidatuo37/projects/vlm-lab/outputs/evaluation/coco-cn-lora/predict_results.json
+/home/yidatuo37/projects/vlm-lab/outputs/followup-tests/20261112-165143/hallucination-base.csv
+/home/yidatuo37/projects/vlm-lab/outputs/followup-tests/20261112-165143/hallucination-lora.csv
+/home/yidatuo37/projects/vlm-lab/outputs/followup-tests/20261112-165143/hallucination-paired-review.csv
+/home/yidatuo37/projects/vlm-lab/reports/hallucination-base-analysis.md
+/home/yidatuo37/projects/vlm-lab/scripts/followup-tests/run_followups.py
+/home/yidatuo37/projects/week3/model_test_output/auto_summary.csv
+/home/yidatuo37/projects/week3/opencompass_eval/opencompass/opencompass/configs/datasets/ChartQAPro/ChartQAPro_vlmevalkit_gen.py
+/home/yidatuo37/projects/week3/opencompass_eval/opencompass/opencompass/configs/datasets/math/deprecated_math_agent_evaluatorv2_gen_861b4f.py
+/home/yidatuo37/projects/week3/opencompass_eval/opencompass/opencompass/configs/datasets/math/math_agent_evaluatorv2_gen_0c1b4e.py
+/home/yidatuo37/projects/week3/opencompass_eval/opencompass/opencompass/openicl/icl_evaluator/icl_agent_evaluator.py
+/home/yidatuo37/projects/week3/opencompass_eval/outputs/20261028_211902/summary/summary_20261028_211902.csv
+/home/yidatuo37/projects/week3/outputs/full/E02/all_results.json
+/home/yidatuo37/projects/week3/outputs/full/E02/eval_results.json
+/home/yidatuo37/projects/week3/outputs/full/E03/all_results.json
+/home/yidatuo37/projects/week3/outputs/full/E03/eval_results.json
+/home/yidatuo37/projects/week3/outputs/full/E05/all_results.json
+/home/yidatuo37/projects/week3/outputs/full/E05/eval_results.json
+/home/yidatuo37/projects/week3/outputs/full/LR05/all_results.json
+/home/yidatuo37/projects/week3/outputs/full/LR05/eval_results.json
+/home/yidatuo37/projects/week3/outputs/full/LR10/all_results.json
+/home/yidatuo37/projects/week3/outputs/full/LR10/eval_results.json
+/home/yidatuo37/projects/week3/outputs/full/LR20/all_results.json
+/home/yidatuo37/projects/week3/outputs/full/LR20/eval_results.json
+/home/yidatuo37/projects/week3/outputs/full/R08/all_results.json
+/home/yidatuo37/projects/week3/outputs/full/R08/eval_results.json
+/home/yidatuo37/projects/week3/outputs/full/R32/all_results.json
+/home/yidatuo37/projects/week3/outputs/full/R32/eval_results.json
+/home/yidatuo37/projects/week3/outputs/full/R64/all_results.json
+/home/yidatuo37/projects/week3/outputs/full/R64/eval_results.json
+/home/yidatuo37/projects/week3/outputs/smoke_30/all_results.json
+/home/yidatuo37/projects/week3/outputs/smoke_30/eval_results.json
+/home/yidatuo37/projects/week3/outputs/smoke_50/all_results.json
+/home/yidatuo37/projects/week3/outputs/smoke_50/eval_results.json
+/home/yidatuo37/projects/week3/outputs/smoke_full/all_results.json
+/home/yidatuo37/projects/week3/outputs/smoke_full/eval_results.json
+/home/yidatuo37/projects/week3/outputs/smoke_test/all_results.json
+/home/yidatuo37/projects/week3/outputs/smoke_test/eval_results.json
+/home/yidatuo37/projects/week7_multimodal_vlm/multimodal-vlm/outputs/20261128-143000/stage_logs/20261128-145322-084688-day25-draft-05_eval_hallucination.log
+/home/yidatuo37/projects/week7_multimodal_vlm/multimodal-vlm/outputs/20261128-143000/stage_logs/20261128-145322-084688-day25-draft-05_eval_hallucination.log:Zone.Identifier
+/home/yidatuo37/projects/week7_multimodal_vlm/multimodal-vlm/scripts/05_eval_hallucination.py
+/home/yidatuo37/projects/week7_multimodal_vlm/multimodal-vlm/scripts/05_eval_hallucination.py:Zone.Identifier
+/mnt/e/ST_intership/DPO_retrained/20261125-001809/evaluation/opencompass/dpo_cand/20261126_190448/summary/summary_20261126_190448.csv
+/mnt/e/ST_intership/DPO_retrained/20261125-001809/evaluation/opencompass/dpo_prod/20261125_234836/summary/summary_20261125_234836.csv
+/mnt/e/ST_intership/DPO_retrained/20261125-001809/evaluation/opencompass/dpo_prod/20261126_164139/summary/summary_20261126_164139.csv
+/mnt/e/ST_intership/DPO_retrained/20261125-001809/evaluation/opencompass/sft_ref/20261125_223959/summary/summary_20261125_223959.csv
+/mnt/e/ST_intership/DPO_retrained/20261125-001809/evaluation/opencompass/sft_ref/20261126_020923/summary/summary_20261126_020923.csv
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/agent_quote_fix/toolace.jsonl
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/agent_toolace_candidate.jsonl
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/agent_toolace_production_reference.jsonl
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/evaluation_report.md
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/opencompass/dpo_cand/20261127_163814/summary/summary_20261127_163814.csv
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/opencompass/dpo_prod/20261126_164139/summary/summary_20261126_164139.csv
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation/opencompass/sft_ref/20261126_020923/summary/summary_20261126_020923.csv
+/mnt/e/ST_intership/DPO_retrained/20261125-001809-reeval-loss/evaluation_report.md
+/mnt/e/ST_intership/week1/week1log.html
+/mnt/e/ST_intership/week1/week1log.md
+/mnt/e/ST_intership/week2/week2log.html
+/mnt/e/ST_intership/week2/week2log.md
+/mnt/e/ST_intership/week3/week3log.html
+/mnt/e/ST_intership/week3/week3log.md
+/mnt/e/ST_intership/week4/week4log.html
+/mnt/e/ST_intership/week4/week4log.md
+/mnt/e/ST_intership/week5/analysis/hallucination-base-analysis.md
+/mnt/e/ST_intership/week5/artifacts/coco-cn-lora/evaluation/coco-cn-base/all_results.json
+/mnt/e/ST_intership/week5/artifacts/coco-cn-lora/evaluation/coco-cn-base/predict_results.json
+/mnt/e/ST_intership/week5/artifacts/coco-cn-lora/evaluation/coco-cn-lora/all_results.json
+/mnt/e/ST_intership/week5/artifacts/coco-cn-lora/evaluation/coco-cn-lora/predict_results.json
+/mnt/e/ST_intership/week5/deliverables/annotations/hallucination_cases.csv
+/mnt/e/ST_intership/week5/deliverables/attention/attention-landscape-entity-layer19-20261112-140827/heatmap.png
+/mnt/e/ST_intership/week5/deliverables/attention/attention-table-entity-layer19-20261112-140827/heatmap.png
+/mnt/e/ST_intership/week5/deliverables/attention/attention-ui-entity-layer19-20261112-140258/heatmap.png
+/mnt/e/ST_intership/week5/deliverables/followup-tests/20261112-165143/hallucination-base.csv
+/mnt/e/ST_intership/week5/deliverables/followup-tests/20261112-165143/hallucination-lora.csv
+/mnt/e/ST_intership/week5/deliverables/followup-tests/20261112-165143/hallucination-paired-review.csv
+/mnt/e/ST_intership/week5/hallucination_cases.csv
+/mnt/e/ST_intership/week5/heatmap-1794472862182-10.png
+/mnt/e/ST_intership/week5/heatmap-1794472869534-12.png
+/mnt/e/ST_intership/week5/heatmap.png
+/mnt/e/ST_intership/week5/week5log.html
+/mnt/e/ST_intership/week5/week5log.md
+/mnt/e/ST_intership/week6/react-agent-sft/20261124-141711/evaluation_report.md
+/mnt/e/ST_intership/week6/react-agent-sft/20261124-141711/sft_adapter/all_results.json
+/mnt/e/ST_intership/week6/react-agent-sft/20261124-141711/toolace_baseline.jsonl
+/mnt/e/ST_intership/week6/react-agent-sft/20261124-141711/toolace_fine_tuned.jsonl
+/mnt/e/ST_intership/week6/react-tool-use-sft/20261124-101827/evaluation_report.md
+/mnt/e/ST_intership/week6/react-tool-use-sft/20261124-101827/sft_adapter/all_results.json
+/mnt/e/ST_intership/week6/week6/sft_adapter/all_results.json
+/mnt/e/ST_intership/week6/week6log.html
+/mnt/e/ST_intership/week6/week6log.md
+/mnt/e/ST_intership/week7/deliverables/docs/quantization_benchmark_report.md
+/mnt/e/ST_intership/week7/llm-deploy-app/benchmarks/eval_quant_compare.py
+/mnt/e/ST_intership/week7/llm-deploy-app/docs/quantization_benchmark_report.md
+/mnt/e/ST_intership/week7/llm-deploy-app/logs/week7_deploy_log.md
+/mnt/e/ST_intership/week7/llm-deploy-app/scripts/services.py
+/mnt/e/ST_intership/week7/llm-deploy-app/scripts/start_gradio.sh
+/mnt/e/ST_intership/week7/llm-deploy-app/scripts/start_vllm_dpo.sh
+/mnt/e/ST_intership/week7/llm-deploy-app/scripts/start_vllm_vlm.sh
+/mnt/e/ST_intership/week7/llm-deploy-app/scripts/verify_app.py
+/mnt/e/ST_intership/week7/logs/week7_deploy_log.md
+/mnt/e/ST_intership/week7/verify_app.current.py
+/mnt/e/ST_intership/week7/week7/scripts/start_gradio.sh
+/mnt/e/ST_intership/week7/week7/scripts/start_vllm_dpo.sh
+/mnt/e/ST_intership/week7/week7/scripts/start_vllm_vlm.sh
+/mnt/e/ST_intership/week7/week7/week7log.html
+/mnt/e/ST_intership/week7/week7log.md
+
+===== 7. Python 环境与关键依赖版本 =====
+/home/yidatuo37/miniconda3
+Python 3.14.7 | /home/yidatuo37/miniconda3/bin/python
+/home/yidatuo37/miniconda3/envs/llm_eval
+Python 3.12.15 | /home/yidatuo37/miniconda3/envs/llm_eval/bin/python
+  torch==2.5.1+cu121
+  transformers==4.46.3
+  opencompass==0.5.4
+  openai==3.31.0
+/home/yidatuo37/miniconda3/envs/llm_exp
+Python 3.11.17 | /home/yidatuo37/miniconda3/envs/llm_exp/bin/python
+  llamafactory==0.9.6.dev0
+  torch==2.5.1+cu121
+  transformers==4.57.6
+  bitsandbytes==0.50.2
+  peft==0.18.1
+  trl==0.24.0
+  gradio==5.50.0
+  fastapi==0.143.1
+  openai==3.31.0
+/home/yidatuo37/miniconda3/envs/llm_exp_dpo
+Python 3.11.17 | /home/yidatuo37/miniconda3/envs/llm_exp_dpo/bin/python
+  llamafactory==0.9.6.dev0
+  torch==2.6.0+cu124
+  transformers==5.8.0
+  bitsandbytes==0.50.2
+  peft==0.18.1
+  trl==0.24.0
+  gradio==5.50.0
+  fastapi==0.143.1
+  openai==3.31.0
+/home/yidatuo37/miniconda3/envs/llm_vllm
+Python 3.11.17 | /home/yidatuo37/miniconda3/envs/llm_vllm/bin/python
+  torch==2.5.1
+  transformers==4.46.3
+  vllm==0.6.6
+  fastapi==0.143.1
+  openai==3.31.0
+/home/yidatuo37/miniconda3/envs/opencompass_eval
+Python 3.10.22 | /home/yidatuo37/miniconda3/envs/opencompass_eval/bin/python
+  torch==2.5.1+cu121
+  transformers==4.57.3
+  peft==0.18.1
+  opencompass==0.5.4
+  openai==3.40.0
+/home/yidatuo37/miniconda3/envs/vlm-python311
+Python 3.11.18 | /home/yidatuo37/miniconda3/envs/vlm-python311/bin/python
+/home/yidatuo37/projects/llm-deploy-app/.envs/compress
+Python 3.11.18 | /home/yidatuo37/projects/llm-deploy-app/.envs/compress/bin/python
+/home/yidatuo37/projects/llm-deploy-app/.envs/deploy
+Python 3.11.18 | /home/yidatuo37/projects/llm-deploy-app/.envs/deploy/bin/python
+  torch==2.7.0
+  transformers==4.53.3
+  vllm==0.9.2
+  gradio==5.49.1
+  fastapi==0.136.3
+  openai==1.90.0
+/home/yidatuo37/projects/llm-deploy-app/.envs/quant
+Python 3.11.18 | /home/yidatuo37/projects/llm-deploy-app/.envs/quant/bin/python
+  torch==2.7.0
+  transformers==4.53.3
+/home/yidatuo37/projects/vlm-lab/.venv
+Python 3.11.18 | /home/yidatuo37/projects/vlm-lab/.venv/bin/python
+  torch==2.6.0
+  transformers==4.51.3
+  bitsandbytes==0.45.5
+  peft==0.15.2
+/home/yidatuo37/projects/vlm-lab/.venv-backup-20261111-002418
+Python 3.14.7 | /home/yidatuo37/projects/vlm-lab/.venv-backup-20261111-002418/bin/python
+/home/yidatuo37/projects/vlm-lab/.venv-train
+Python 3.11.17 | /home/yidatuo37/projects/vlm-lab/.venv-train/bin/python
+
+===== 8. 盘点范围说明 =====
+目录最多扫描 8 层，跳过隐藏目录、缓存及 checkpoint-数字 目录。
+只列出数据文件路径、数据映射、关键配置和模型元数据，不输出训练样本。
+达到扫描深度上限的目录有 34 个，前 10 个如下。
+/home/yidatuo37/projects/LLaMA-Factory/src/llamafactory/v1/plugins/model_plugins/kernels/ops
+/home/yidatuo37/projects/opencompass_eval/opencompass/opencompass/datasets/SciReasoner/unconditional_protein_generation/omegafold/utils
+/home/yidatuo37/projects/preference-alignment/outputs/20261124-235328/data/raw/datasets--HuggingFaceH4--ultrafeedback_binarized/snapshots/3949bf5f8c17c394422ccfab0c31ea9c20bdeb85
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/data/raw/datasets--HuggingFaceH4--ultrafeedback_binarized/snapshots/3949bf5f8c17c394422ccfab0c31ea9c20bdeb85
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/opencompass/dpo_cand/20261126_005441/logs
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/opencompass/dpo_cand/20261126_190448/logs
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/opencompass/dpo_cand/20261126_190448/predictions
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/opencompass/dpo_cand/20261126_190448/results
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/opencompass/dpo_prod/20261125_234836/logs
+/home/yidatuo37/projects/preference-alignment/outputs/20261125-001809/evaluation/opencompass/dpo_prod/20261126_164139/logs

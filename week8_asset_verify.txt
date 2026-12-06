@@ -1,0 +1,23 @@
+
+[SFT base] /home/yidatuo37/models/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master
+directory=True config=True
+indexed_or_expected_files=4 missing_or_empty=[]
+
+[Week 4 teacher] /home/yidatuo37/projects/preference_alignment/outputs/dpo_merged
+directory=True config=True
+indexed_or_expected_files=9 missing_or_empty=[]
+
+[Week 4 preference dataset] /home/yidatuo37/projects/preference_alignment/data/dpo_train.json
+total_rows=701 rows_with_instruction_chosen_rejected=701
+
+[pip check] /home/yidatuo37/miniconda3/envs/llm_exp/bin/python
+No broken requirements found.
+exit=0
+
+[pip check] /home/yidatuo37/miniconda3/envs/opencompass_eval/bin/python
+No broken requirements found.
+exit=0
+
+[pip check] /home/yidatuo37/projects/llm-deploy-app/.envs/deploy/bin/python
+No broken requirements found.
+exit=0
